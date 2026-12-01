@@ -1,0 +1,472 @@
+{
+  "info": {
+    "name": "JobHunters PH — End-to-End Live Demo (Steps 01 to 18)",
+    "_postman_id": "b1c2d3e4-5678-49ab-9cde-1234567890ef",
+    "description": "Ordered end-to-end Postman demo for JobHunters PH (Express.js + MongoDB): Employer creates a PHP job -> Job Seeker searches, filters & applies -> Employer accepts through ATS (Review -> Interview -> Offer) -> Seeker confirms Offer -> Admin analytics & moderation. Click Send in order (01 -> 18) or run via Collection Runner!",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "employerToken", "value": "" },
+    { "key": "seekerToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "jobId", "value": "" },
+    { "key": "applicationId", "value": "" },
+    { "key": "companyId", "value": "" },
+    { "key": "seekerUserId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01. Health Check (Server & MongoDB)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200 OK', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Database is connected', () => pm.expect(json.data.database).to.eql('connected'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "02. Employer — Login (TechFlow PH)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Employer logged in (200)', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('employerToken', json.data.token);",
+              "pm.test('JWT token saved', () => pm.expect(json.data.token).to.be.a('string'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"hr@techflow.io\",\n  \"password\": \"Employer@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "03. Employer — Update Company Profile",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Company profile updated (200)', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('companyId', json.data.company._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{employerToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"TechFlow Solutions PH\",\n  \"industry\": \"Software Engineering\",\n  \"description\": \"TechFlow PH builds cloud-native developer platforms and REST APIs in BGC, Taguig.\",\n  \"location\": \"BGC, Taguig, Metro Manila\",\n  \"size\": \"51-200\",\n  \"website\": \"https://techflow.example.com\",\n  \"contactEmail\": \"careers@techflow.io\"\n}"
+        },
+        "url": "{{baseUrl}}/companies/me"
+      }
+    },
+    {
+      "name": "04. Employer — Create New Job Posting (PHP)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Job created (201)', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('jobId', json.data.job._id);",
+              "pm.test('Currency is PHP', () => pm.expect(json.data.job.salary.currency).to.eql('PHP'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{employerToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Node.js Express Backend Developer\",\n  \"description\": \"Design and scale Express.js + MongoDB REST APIs with automated Jest tests for our Manila engineering crew.\",\n  \"requirements\": [\n    \"2+ years Node.js and Express.js\",\n    \"Strong MongoDB & Mongoose schema design\"\n  ],\n  \"responsibilities\": [\n    \"Build secure JWT-authenticated APIs\",\n    \"Collaborate with product and frontend engineers\"\n  ],\n  \"skills\": [\"Node.js\", \"Express\", \"MongoDB\", \"JWT\"],\n  \"location\": \"Makati City, Metro Manila\",\n  \"workMode\": \"hybrid\",\n  \"type\": \"full-time\",\n  \"experienceLevel\": \"mid\",\n  \"salary\": {\n    \"min\": 75000,\n    \"max\": 110000,\n    \"currency\": \"PHP\"\n  },\n  \"applicationDeadline\": \"2027-06-30T23:59:59.000Z\"\n}"
+        },
+        "url": "{{baseUrl}}/jobs"
+      }
+    },
+    {
+      "name": "05. Job Seeker — Login (Alice Rivera)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Job Seeker logged in (200)', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('seekerToken', json.data.token);",
+              "pm.collectionVariables.set('seekerUserId', json.data.user._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"alice@seeker.com\",\n  \"password\": \"Seeker@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "06. Job Seeker — Update Profile, Skills & CV Link",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Seeker profile updated (200)', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{seekerToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"headline\": \"Full-Stack Node.js & MongoDB Developer\",\n  \"bio\": \"4 years building REST APIs with Express.js, Mongoose, and React in Metro Manila.\",\n  \"skills\": [\"Node.js\", \"Express\", \"MongoDB\", \"React\", \"TypeScript\"],\n  \"resumeUrl\": \"https://example.com/resumes/alice-rivera-cv.pdf\",\n  \"location\": \"Makati City, Metro Manila\",\n  \"experienceYears\": 4,\n  \"expectedSalary\": 95000,\n  \"isOpenToWork\": true\n}"
+        },
+        "url": "{{baseUrl}}/profiles/me"
+      }
+    },
+    {
+      "name": "07. Job Seeker — Search & Filter Jobs (Keyword, Location, Type, Salary)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Jobs search succeeded (200)', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Found matching Express job in Makati', () => pm.expect(json.data.jobs.length).to.be.above(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{seekerToken}}" }],
+        "url": "{{baseUrl}}/jobs?keyword=Express&location=Makati&type=full-time&minSalary=70000&sort=salary_desc"
+      }
+    },
+    {
+      "name": "08. Job Seeker — Apply to the New Job",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Application submitted (201)', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('applicationId', json.data.application._id);",
+              "pm.test('Initial status is Applied', () => pm.expect(json.data.application.status).to.eql('Applied'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{seekerToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"coverLetter\": \"Hello TechFlow PH! I have 4 years of Node.js, Express, and MongoDB experience and would love to join your Makati crew.\"\n}"
+        },
+        "url": "{{baseUrl}}/jobs/{{jobId}}/applications"
+      }
+    },
+    {
+      "name": "09. Job Seeker — Prove Duplicate Application Guard (Expect 409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Duplicate application blocked (409 Conflict)', () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{seekerToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"coverLetter\": \"Trying to apply twice to prove duplicate prevention.\"\n}"
+        },
+        "url": "{{baseUrl}}/jobs/{{jobId}}/applications"
+      }
+    },
+    {
+      "name": "10. Employer — View Applicants for the New Job",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Employer viewed applicants (200)', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Applicant list has Alice', () => pm.expect(json.data.applicants.length).to.be.above(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{employerToken}}" }],
+        "url": "{{baseUrl}}/jobs/{{jobId}}/applications"
+      }
+    },
+    {
+      "name": "11. Employer — ATS Step 1: Move Applicant to Review",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status updated to Review (200)', () => pm.response.to.have.status(200));",
+              "pm.test('Status is Review', () => pm.expect(pm.response.json().data.application.status).to.eql('Review'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{employerToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Review\",\n  \"note\": \"Strong Node.js and MongoDB portfolio\",\n  \"employerNotes\": \"Internal note: shortlist for senior backend lead interview\"\n}"
+        },
+        "url": "{{baseUrl}}/applications/{{applicationId}}/status"
+      }
+    },
+    {
+      "name": "12. Employer — ATS Step 2: Schedule Interview",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status updated to Interview (200)', () => pm.response.to.have.status(200));",
+              "pm.test('Status is Interview', () => pm.expect(pm.response.json().data.application.status).to.eql('Interview'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{employerToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Interview\",\n  \"note\": \"Technical interview scheduled with engineering lead\",\n  \"interviewDate\": \"2026-12-15T06:00:00.000Z\"\n}"
+        },
+        "url": "{{baseUrl}}/applications/{{applicationId}}/status"
+      }
+    },
+    {
+      "name": "13. Employer — ATS Step 3: Accept Applicant (Extend Offer)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status updated to Offer (200)', () => pm.response.to.have.status(200));",
+              "const app = pm.response.json().data.application;",
+              "pm.test('Applicant accepted with Offer', () => pm.expect(app.status).to.eql('Offer'));",
+              "pm.test('Status history has 4 entries', () => pm.expect(app.statusHistory.length).to.eql(4));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{employerToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Offer\",\n  \"note\": \"Congratulations! Extending full-time offer at PHP 105,000/month.\"\n}"
+        },
+        "url": "{{baseUrl}}/applications/{{applicationId}}/status"
+      }
+    },
+    {
+      "name": "14. Job Seeker — Track Application & Confirm Offer (Private Notes Hidden)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Seeker fetched application (200)', () => pm.response.to.have.status(200));",
+              "const app = pm.response.json().data.application;",
+              "pm.test('Seeker sees Offer status', () => pm.expect(app.status).to.eql('Offer'));",
+              "pm.test('Private employerNotes hidden from seeker', () => pm.expect(app.employerNotes).to.be.undefined);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{seekerToken}}" }],
+        "url": "{{baseUrl}}/applications/{{applicationId}}"
+      }
+    },
+    {
+      "name": "15. Admin — Login & View Platform Analytics",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Admin logged in (200)', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('adminToken', json.data.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@jobportal.com\",\n  \"password\": \"Admin@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "16. Admin — Platform Analytics Dashboard (/admin/stats)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Admin analytics fetched (200)', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json().data;",
+              "pm.test('Includes users, companies, jobs, applications & top skills', () => {",
+              "  pm.expect(data).to.have.keys(['users', 'companies', 'jobs', 'applications', 'topInDemandSkills']);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/admin/stats"
+      }
+    },
+    {
+      "name": "17. Admin — List All Users & Verify Company",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Admin verified company (200)', () => pm.response.to.have.status(200));",
+              "pm.test('Company isVerified is true', () => pm.expect(pm.response.json().data.company.isVerified).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isVerified\": true\n}"
+        },
+        "url": "{{baseUrl}}/admin/companies/{{companyId}}/verify"
+      }
+    },
+    {
+      "name": "18. Admin — List All Registered Users (RBAC Proof)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Admin fetched users list (200)', () => pm.response.to.have.status(200));",
+              "pm.test('Users array returned', () => pm.expect(pm.response.json().data.users.length).to.be.above(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/admin/users?page=1&limit=20"
+      }
+    }
+  ]
+}

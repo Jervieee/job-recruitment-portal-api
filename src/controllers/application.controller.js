@@ -146,8 +146,11 @@ const getJobApplicants = asyncHandler(async (req, res, next) => {
 
   const [applications, total, statusCounts] = await Promise.all([
     Application.find(filter)
-      .populate('applicant', 'name email')
-      .populate('seekerProfile', 'headline skills experienceYears location resumeUrl portfolioUrl')
+      .populate('applicant', 'name nickname email avatarUrl')
+      .populate(
+        'seekerProfile',
+        'headline bio skills experienceYears expectedSalary location phone resumeUrl portfolioUrl linkedinUrl githubUrl education experience'
+      )
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit),

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JobHunters PH — Set Sail for Your Dream Career</title>
+  <title>JobHunters PH — Smart Career &amp; Talent Recruitment Portal</title>
   <link rel="icon" type="image/jpeg" href="/images/jobhunters-logo.jpg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <!-- Subtle Ambient Sakura Petals Layer -->
+  <!-- Subtle Ambient Sakura Petals Layer (JobHunters PH Signature Branding) -->
   <div class="sakura-bg" aria-hidden="true">
     <span class="petal p1"></span>
     <span class="petal p2"></span>
@@ -25,38 +25,80 @@
         <img src="/images/jobhunters-logo.jpg" alt="JobHunters Logo" class="brand-logo-img" />
         <div>
           <span class="brand-name">Job<span class="accent-pink">Hunters</span><span class="brand-ph">PH</span></span>
-          <span class="brand-tag">Grand Line of Careers • PHP (₱)</span>
+          <span class="brand-tag">Smart Career &amp; ATS Portal • PHP (₱)</span>
         </div>
       </div>
 
       <nav class="nav-tabs" id="navTabs">
         <!-- Visible only when logged out -->
-        <button class="nav-tab active" data-view="auth" id="tabAuth">Home</button>
-        <!-- Visible only when logged in -->
-        <button class="nav-tab hidden" data-view="jobs" id="tabJobs">Browse Jobs</button>
-        <button class="nav-tab hidden" data-view="seeker" id="tabSeeker">My Dashboard</button>
-        <button class="nav-tab hidden" data-view="employer" id="tabEmployer">Employer ATS</button>
-        <button class="nav-tab hidden" data-view="admin" id="tabAdmin">Admin Panel</button>
-        <!-- Always visible -->
-        <button class="nav-tab" data-view="companies" id="tabCompanies">Companies</button>
-        <button class="nav-tab" data-view="about" id="tabAbout">About</button>
-        <button class="nav-tab" data-view="contact" id="tabContact">Contact</button>
+        <button class="nav-tab active" data-view="auth" id="tabAuth">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </button>
+        <!-- Visible only when logged in (Seeker / Admin) -->
+        <button class="nav-tab hidden" data-view="jobs" id="tabJobs">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Browse Jobs</span>
+        </button>
+        <button class="nav-tab hidden" data-view="seeker" id="tabSeeker">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>My Dashboard</span>
+        </button>
+        <!-- Dedicated Employer Top-Level Pages -->
+        <button class="nav-tab hidden" data-view="emp-jobs" id="tabEmpJobs">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Posted Jobs &amp; Applicants</span>
+        </button>
+        <button class="nav-tab hidden" data-view="emp-create-job" id="tabEmpCreateJob">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>Post a New Job</span>
+        </button>
+        <button class="nav-tab hidden" data-view="emp-talent" id="tabEmpTalent">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Identify Candidates</span>
+        </button>
+        <button class="nav-tab hidden" data-view="emp-company" id="tabEmpCompany">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+          <span>Company Profile</span>
+        </button>
+        <button class="nav-tab hidden" data-view="admin" id="tabAdmin">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Admin Panel</span>
+        </button>
+        <!-- Public / Non-Employer tabs -->
+        <button class="nav-tab" data-view="companies" id="tabCompanies">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+          <span>Companies</span>
+        </button>
+        <button class="nav-tab" data-view="about" id="tabAbout">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>About</span>
+        </button>
+        <button class="nav-tab" data-view="contact" id="tabContact">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>Contact</span>
+        </button>
       </nav>
 
       <div class="nav-auth" id="navAuth">
         <button class="btn btn-nav-outline btn-sm" id="btnNavSignIn">Sign In</button>
-        <button class="btn btn-pink btn-sm" id="btnNavRegister">Join Crew</button>
+        <button class="btn btn-pink btn-sm" id="btnNavRegister">Join Now</button>
       </div>
 
       <div class="nav-user hidden" id="navUser">
-        <div class="user-chip">
+        <button class="nav-alert-btn hidden" id="navAlertsBtn" type="button" title="Automated Job Alerts matching your credentials">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="alert-badge" id="navAlertsCount">0</span>
+        </button>
+        <button type="button" class="user-chip user-chip-btn" id="btnOpenAccountProfile" title="Edit Profile Photo &amp; Nickname">
           <span class="user-avatar" id="currentUserAvatar">JH</span>
           <div class="user-chip-text">
             <span class="user-name" id="currentUserName"></span>
             <span class="role-badge" id="currentUserRole"></span>
           </div>
-        </div>
-        <button class="btn btn-ghost btn-sm" id="btnLogout">Logout</button>
+          <svg class="chip-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+        <button class="btn btn-ghost-dark btn-sm" id="btnLogout">Logout</button>
       </div>
     </div>
   </header>
@@ -70,35 +112,35 @@
           <div class="hero-content-layer">
             <div class="hero-badge">
               <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-              <span>Philippines' Adventure-Grade Recruitment Portal • PHP (₱)</span>
+              <span>Philippines' Smart Recruitment &amp; Talent Matching Portal • PHP (₱)</span>
             </div>
 
             <div class="landing-brand-row">
               <img src="/images/jobhunters-logo.jpg" alt="JobHunters Emblem" class="hero-emblem" />
-              <h1>Hunt Your Dream Career Across the <span class="text-pink-glow">Grand Line</span></h1>
+              <h1>Hunt Your Next Career Across the <span class="text-pink-glow">Grand Line</span></h1>
             </div>
 
             <p class="hero-copy">
-              Welcome aboard <strong>JobHunters PH</strong>. Sign in or create your free hunter account to unlock verified tech openings across Metro Manila, Cebu, and Remote PH with transparent monthly <strong>Philippine Peso (₱)</strong> bounties.
+              Welcome to <strong>JobHunters PH</strong> — built like JobStreet and LinkedIn with transparent monthly <strong>Philippine Peso (₱)</strong> salaries, credential-matched job alerts, candidate profile highlights, and a full 4-stage applicant tracking pipeline.
             </p>
 
             <div class="landing-highlights">
               <div class="highlight-card">
                 <div class="highlight-icon-box blue">
-                  <svg class="svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <svg class="svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                 </div>
                 <div>
-                  <strong>Members-Only Job Board</strong>
-                  <p>Log in to search verified roles, filter by ₱ salary &amp; work mode, bookmark jobs, and apply in seconds.</p>
+                  <strong>Smart Matching &amp; Automated Job Alerts</strong>
+                  <p>Instant skill match scores and automated alerts for open positions aligned with your skills and credentials.</p>
                 </div>
               </div>
               <div class="highlight-card">
                 <div class="highlight-icon-box pink">
-                  <svg class="svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                  <svg class="svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </div>
                 <div>
-                  <strong>Transparent PHP (₱) Bounties</strong>
-                  <p>Every listing shows clear monthly peso ranges—no guesswork from entry internships to senior leads.</p>
+                  <strong>Candidate Highlights &amp; Talent Discovery</strong>
+                  <p>Build rich candidate profiles with PDF/DOCX resumes and let verified employers identify suitable talent fast.</p>
                 </div>
               </div>
               <div class="highlight-card">
@@ -106,8 +148,8 @@
                   <svg class="svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                 </div>
                 <div>
-                  <strong>4-Stage Live ATS Tracker</strong>
-                  <p>Track your voyage in real time: Applied → Review → Interview → Offer with full timeline notes.</p>
+                  <strong>4-Stage Live ATS &amp; Application Review</strong>
+                  <p>Real-time candidate tracking from Applied → Review → Interview → Offer with timeline notes and interview dates.</p>
                 </div>
               </div>
             </div>
@@ -116,7 +158,7 @@
               <span class="muted-light">Exploring first?</span>
               <button type="button" class="btn btn-glass btn-sm" data-goto-view="companies">Hiring Companies</button>
               <button type="button" class="btn btn-glass btn-sm" data-goto-view="about">About Us</button>
-              <button type="button" class="btn btn-glass btn-sm" data-goto-view="contact">Contact Crew</button>
+              <button type="button" class="btn btn-glass btn-sm" data-goto-view="contact">Contact Support</button>
             </div>
           </div>
 
@@ -130,9 +172,9 @@
         <!-- Embedded Sign In / Register Card -->
         <div class="card auth-panel-card" id="authCardAnchor">
           <div class="auth-panel-head">
-            <div class="auth-pill-tag">⚓ Hunter Access Gate</div>
-            <h2 id="authPanelTitle">Welcome Aboard</h2>
-            <p class="muted" id="authPanelSub">Sign in to unlock job hunting, saved roles, and your dashboard.</p>
+            <div class="auth-pill-tag">JobHunters PH Access</div>
+            <h2 id="authPanelTitle">Sign In to JobHunters</h2>
+            <p class="muted" id="authPanelSub">Unlock split-pane job search, credential alerts, and live ATS tracking.</p>
           </div>
 
           <div class="auth-switch">
@@ -156,10 +198,10 @@
                 <button type="button" class="pw-toggle" data-toggle-pw="loginPassword" aria-label="Show or hide password">Show</button>
               </div>
             </div>
-            <button type="submit" class="btn btn-pink btn-block btn-lg">Sign In &amp; Unlock Jobs</button>
+            <button type="submit" class="btn btn-pink btn-block btn-lg">Sign In &amp; Explore Jobs</button>
 
             <div class="demo-box">
-              <p class="demo-title">One-Click Demo Crew Login</p>
+              <p class="demo-title">One-Click Demo Access</p>
               <div class="demo-grid">
                 <button type="button" class="demo-chip" data-demo-email="alice@seeker.com" data-demo-pass="Seeker@123">
                   <strong>Alice Rivera</strong>
@@ -203,11 +245,11 @@
             <div class="form-group">
               <label for="regRole">Choose Your Role</label>
               <select id="regRole">
-                <option value="job_seeker">Job Seeker (Hunter)</option>
-                <option value="employer">Employer (Crew Captain)</option>
+                <option value="job_seeker">Job Seeker (Find Jobs &amp; Alerts)</option>
+                <option value="employer">Employer (Post Jobs &amp; Hire Talent)</option>
               </select>
             </div>
-            <button type="submit" class="btn btn-pink btn-block btn-lg">Create Account &amp; Set Sail</button>
+            <button type="submit" class="btn btn-pink btn-block btn-lg">Create Free Account</button>
           </form>
         </div>
       </div>
@@ -216,11 +258,11 @@
       <div class="snapshot-strip">
         <div class="snapshot-item">
           <span class="snapshot-num">₱18K – ₱160K</span>
-          <span class="snapshot-label">Monthly PH Tech Bounties</span>
+          <span class="snapshot-label">Monthly PH Tech Salaries</span>
         </div>
         <div class="snapshot-item">
-          <span class="snapshot-num">BGC • Cebu • Remote</span>
-          <span class="snapshot-label">Top Philippine Hubs</span>
+          <span class="snapshot-num">Skill Match %</span>
+          <span class="snapshot-label">Automated Credential Alerts</span>
         </div>
         <div class="snapshot-item">
           <span class="snapshot-num">4-Stage ATS</span>
@@ -228,11 +270,11 @@
         </div>
         <div class="snapshot-item">
           <span class="snapshot-num">JWT + RBAC</span>
-          <span class="snapshot-label">Verified &amp; Secure Platform</span>
+          <span class="snapshot-label">Verified Employers &amp; Talent</span>
         </div>
       </div>
 
-      <!-- Locked Job Board Preview Teaser (Cannot browse while logged out) -->
+      <!-- Locked Job Board Preview Teaser -->
       <div class="locked-preview-wrap">
         <div class="locked-preview-blur" aria-hidden="true">
           <div class="teaser-card">
@@ -258,8 +300,8 @@
           <div class="lock-circle">
             <svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
-          <h3>Job Board Locked for Guests</h3>
-          <p class="muted">Sign in or register as a JobHunter to unlock full job details, monthly PHP (₱) bounties, filters, and one-click applications.</p>
+          <h3>Members-Only Job Board</h3>
+          <p class="muted">Sign in or register on JobHunters PH to unlock full PHP (₱) listings, credential-matched job alerts, Easy Apply, and live ATS tracking.</p>
           <div class="locked-actions">
             <button type="button" class="btn btn-pink btn-sm" id="btnTeaserSignIn">Sign In to Unlock</button>
             <button type="button" class="btn btn-outline btn-sm" id="btnTeaserRegister">Create Free Account</button>
@@ -268,84 +310,96 @@
       </div>
     </section>
 
-    <!-- VIEW 1: BROWSE JOBS (AUTHENTICATED ONLY) -->
+    <!-- VIEW 1: BROWSE JOBS (JOBSTREET / LINKEDIN SPLIT-PANE EXPLORER) -->
     <section id="view-jobs" class="view-section">
-      <div class="hero-banner">
-        <div class="hero-banner-text">
-          <span class="hero-kicker">Active Bounties Board • Philippines</span>
-          <h1>Discover Open Tech Roles in PHP (₱)</h1>
-          <p>Filter by skill, city, work mode, and monthly Philippine Peso salary range.</p>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-pill"><strong id="statOpenJobs">-</strong><span>Open Jobs</span></div>
-          <div class="stat-pill"><strong id="statCompanies">-</strong><span>Companies</span></div>
-        </div>
-      </div>
-
-      <!-- Quick Filter Chips -->
-      <div class="quick-chips" id="quickFilterChips">
-        <button type="button" class="chip active" data-quick-chip="all">All Roles</button>
-        <button type="button" class="chip" data-quick-chip="remote">Remote PH</button>
-        <button type="button" class="chip" data-quick-chip="full-time">Full-Time</button>
-        <button type="button" class="chip" data-quick-chip="internship">Internships</button>
-        <button type="button" class="chip" data-quick-chip="contract">Contract</button>
-        <button type="button" class="chip" data-quick-chip="high-salary">₱80,000+ / mo</button>
-      </div>
-
-      <form class="filter-bar card" id="jobFilterForm">
-        <div class="filter-grid">
-          <div class="input-icon-wrap">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="text" id="filterKeyword" placeholder="Keyword, role, or skill (e.g. Node.js)" />
+      <!-- JobStreet-Style Search Banner -->
+      <div class="hero-banner jobs-search-hero">
+        <div class="hero-banner-top">
+          <div class="hero-banner-text">
+            <span class="hero-kicker">JobHunters PH • Career Explorer</span>
+            <h1>Find Your Next Role in the Philippines</h1>
+            <p>Search verified openings with transparent monthly PHP (₱) salaries, skill match scores, and Easy Apply.</p>
           </div>
-          <div class="input-icon-wrap">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <input type="text" id="filterLocation" placeholder="City (BGC, Makati, Cebu, Remote)" />
+          <div class="hero-stats">
+            <div class="stat-pill"><strong id="statOpenJobs">-</strong><span>Open Roles</span></div>
+            <div class="stat-pill"><strong id="statCompanies">-</strong><span>Companies</span></div>
           </div>
-          <select id="filterType">
-            <option value="">All Job Types</option>
-            <option value="full-time">Full-Time</option>
-            <option value="part-time">Part-Time</option>
-            <option value="contract">Contract</option>
-            <option value="internship">Internship</option>
-            <option value="freelance">Freelance</option>
-          </select>
-          <select id="filterWorkMode">
-            <option value="">All Work Modes</option>
-            <option value="remote">Remote</option>
-            <option value="hybrid">Hybrid</option>
-            <option value="onsite">Onsite</option>
-          </select>
-          <input type="number" id="filterMinSalary" placeholder="Min Salary (₱ PHP)" min="0" step="5000" />
-          <select id="filterSort">
-            <option value="newest">Sort: Newest</option>
-            <option value="salary_desc">Sort: Highest Salary (₱)</option>
-            <option value="salary_asc">Sort: Lowest Salary (₱)</option>
-            <option value="most_applied">Sort: Most Applied</option>
-          </select>
         </div>
-        <div class="filter-actions">
-          <button type="submit" class="btn btn-pink">Search Bounties</button>
-          <button type="button" class="btn btn-ghost" id="btnResetFilters">Reset</button>
-        </div>
-      </form>
 
-      <div class="results-header">
-        <span id="jobsCountLabel">Loading jobs...</span>
+        <form class="filter-bar-embedded" id="jobFilterForm">
+          <div class="filter-grid">
+            <div class="input-icon-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="filterKeyword" placeholder="Job title, keyword, or skill (e.g. Node.js)" />
+            </div>
+            <div class="input-icon-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <input type="text" id="filterLocation" placeholder="City or region (BGC, Makati, Cebu, Remote)" />
+            </div>
+            <select id="filterType">
+              <option value="">All Job Types</option>
+              <option value="full-time">Full-Time</option>
+              <option value="part-time">Part-Time</option>
+              <option value="contract">Contract</option>
+              <option value="internship">Internship</option>
+              <option value="freelance">Freelance</option>
+            </select>
+            <select id="filterWorkMode">
+              <option value="">All Work Modes</option>
+              <option value="remote">Remote</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="onsite">Onsite</option>
+            </select>
+            <input type="number" id="filterMinSalary" placeholder="Min Salary (₱ PHP)" min="0" step="5000" />
+            <select id="filterSort">
+              <option value="newest">Sort: Most Recent</option>
+              <option value="salary_desc">Sort: Highest Salary (₱)</option>
+              <option value="salary_asc">Sort: Lowest Salary (₱)</option>
+              <option value="most_applied">Sort: Most Applied</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-pink">Search Jobs</button>
+            <button type="button" class="btn btn-glass" id="btnResetFilters">Reset Filters</button>
+          </div>
+        </form>
       </div>
 
-      <div class="jobs-grid" id="jobsList"></div>
+      <!-- Automated Credential Job Alert Strip (Job Seeker Only) -->
+      <div id="jobAlertsBanner" class="alerts-banner hidden"></div>
 
-      <div class="pagination" id="jobsPagination"></div>
+      <!-- Quick Filter Pills -->
+      <div class="quick-chips-bar">
+        <div class="quick-chips" id="quickFilterChips">
+          <button type="button" class="chip active" data-quick-chip="all">All Roles</button>
+          <button type="button" class="chip" data-quick-chip="remote">Remote PH</button>
+          <button type="button" class="chip" data-quick-chip="full-time">Full-Time</button>
+          <button type="button" class="chip" data-quick-chip="internship">Internships</button>
+          <button type="button" class="chip" data-quick-chip="contract">Contract</button>
+          <button type="button" class="chip" data-quick-chip="high-salary">₱80,000+ / mo</button>
+        </div>
+        <span id="jobsCountLabel" class="results-count-pill">Loading jobs...</span>
+      </div>
+
+      <!-- LinkedIn / JobStreet Split-Pane Job Explorer -->
+      <div class="jobs-split-layout">
+        <div class="jobs-feed-col">
+          <div class="jobs-feed-list" id="jobsList"></div>
+          <div class="pagination" id="jobsPagination"></div>
+        </div>
+        <aside class="job-detail-pane card" id="jobDetailPane">
+          <div class="empty-state">Select a job on the left to inspect full details, skill match, and Easy Apply.</div>
+        </aside>
+      </div>
     </section>
 
     <!-- VIEW 2: COMPANIES (PUBLIC) -->
     <section id="view-companies" class="view-section">
       <div class="section-header-banner">
         <div>
-          <span class="hero-kicker">Partner Crews</span>
-          <h2>Hiring Companies on JobHunters</h2>
-          <p>Discover verified Philippine tech companies and growing teams actively recruiting talent.</p>
+          <span class="hero-kicker">Verified Employers</span>
+          <h2>Hiring Companies on JobHunters PH</h2>
+          <p>Explore verified Philippine tech companies and growing engineering teams actively hiring.</p>
         </div>
         <div id="companiesGateNotice"></div>
       </div>
@@ -358,9 +412,9 @@
         <div class="about-head-row">
           <img src="/images/jobhunters-logo.jpg" alt="JobHunters Logo" class="about-logo" />
           <div>
-            <span class="hero-kicker">Our Voyage</span>
+            <span class="hero-kicker">Our Platform</span>
             <h2>About JobHunters PH</h2>
-            <p>Connecting Filipino talent and forward-thinking companies through transparent PHP (₱) salaries and streamlined applicant tracking.</p>
+            <p>Connecting Filipino talent and forward-thinking employers with smart skill matching, transparent PHP (₱) salaries, and real-time ATS workflows.</p>
           </div>
         </div>
       </div>
@@ -368,38 +422,39 @@
       <div class="three-cards">
         <div class="card feature-card">
           <div class="feature-icon-circle blue">
-            <svg class="svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <svg class="svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           </div>
           <h3>For Job Seekers</h3>
-          <p class="muted">Create your hunter profile, showcase your skills, upload your PDF/DOCX resume, save favorite openings, and track every application from Applied to Offer.</p>
+          <p class="muted">Build LinkedIn-style profile highlights, manage PDF/DOCX resumes, receive automated credential-aligned job alerts, and track every application across 4 ATS stages.</p>
         </div>
         <div class="card feature-card">
           <div class="feature-icon-circle pink">
             <svg class="svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
           </div>
           <h3>For Employers</h3>
-          <p class="muted">Publish company profiles and PHP-denominated job listings, review applicants per opening, filter by skills, and advance candidates cleanly through your ATS pipeline.</p>
+          <p class="muted">Publish and manage PHP-denominated job listings, search suitable candidates by skill and experience, review application materials, and schedule interviews smoothly.</p>
         </div>
         <div class="card feature-card">
           <div class="feature-icon-circle gold">
             <svg class="svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <h3>Built for the Philippines</h3>
-          <p class="muted">Designed around Metro Manila (BGC, Makati, Ortigas), Cebu IT Park, and nationwide remote work—with every salary clearly listed in Philippine Pesos (₱).</p>
+          <p class="muted">Designed for Metro Manila (BGC, Makati, Ortigas), Cebu IT Park, and nationwide remote roles—with verified employers and clear Philippine Peso (₱) ranges.</p>
         </div>
       </div>
 
       <div class="card mt-16 about-story">
-        <h3>Why JobHunters PH?</h3>
+        <h3>Core Recruitment Functionalities</h3>
         <p class="muted">
-          Inspired by the spirit of adventure and camaraderie of the Grand Line, <strong>JobHunters PH</strong> was engineered as a full-stack Express.js + MongoDB recruitment platform. We keep job browsing exclusive to registered members, verify hiring companies through platform admins, and give every candidate a transparent 4-stage status timeline from submission to offer.
+          <strong>JobHunters PH</strong> is engineered as a full-stack Express.js + MongoDB recruitment portal delivering the core workflows of modern platforms like JobStreet and LinkedIn: identification of suitable candidates, structured application review, 4-stage candidate tracking, resume &amp; cover letter material management, candidate profile highlights, and automated alerts for positions matching candidate credentials.
         </p>
         <div class="skills-wrap" style="margin-top:14px;">
           <span class="pill pill-skill">Node.js &amp; Express.js</span>
           <span class="pill pill-pink">MongoDB &amp; Mongoose</span>
           <span class="pill pill-skill">JWT RBAC Security</span>
-          <span class="pill pill-pink">PHP (₱) Salary Transparency</span>
+          <span class="pill pill-pink">Skill Match &amp; Job Alerts</span>
           <span class="pill pill-skill">4-Stage Live ATS</span>
+          <span class="pill pill-pink">PHP (₱) Salary Transparency</span>
         </div>
       </div>
     </section>
@@ -408,9 +463,9 @@
     <section id="view-contact" class="view-section">
       <div class="section-header-banner">
         <div>
-          <span class="hero-kicker">Crew Support</span>
+          <span class="hero-kicker">Help &amp; Support</span>
           <h2>Contact JobHunters PH</h2>
-          <p>Have questions about hiring, company verification, or your hunter account? Reach out to our Manila crew.</p>
+          <p>Questions about employer verification, candidate profiles, or job postings? Reach our Manila team.</p>
         </div>
       </div>
 
@@ -478,7 +533,7 @@
           </div>
           <div class="form-group">
             <label for="contactMessage">Message *</label>
-            <textarea id="contactMessage" rows="4" required placeholder="How can our crew help you?"></textarea>
+            <textarea id="contactMessage" rows="4" required placeholder="How can our team help you?"></textarea>
           </div>
           <button type="submit" class="btn btn-pink">Send Message</button>
           <div id="contactFeedback" class="resume-status hidden"></div>
@@ -486,43 +541,62 @@
       </div>
     </section>
 
-    <!-- VIEW 5: JOB SEEKER DASHBOARD -->
+    <!-- VIEW 5: JOB SEEKER DASHBOARD (LINKEDIN PROFILE HIGHLIGHTS + ALERTS + ATS TRACKER) -->
     <section id="view-seeker" class="view-section">
-      <div class="section-header-banner">
-        <div>
-          <span class="hero-kicker">Hunter Workspace</span>
-          <h2>My Applications, Bookmarks &amp; Profile</h2>
-          <p>Follow your 4-stage ATS voyage, manage saved PHP (₱) bounties, and keep your CV ready.</p>
-        </div>
-      </div>
+      <!-- LinkedIn-Style Candidate Profile Highlights Banner -->
+      <div id="seekerProfileHighlight" class="card profile-highlight-card"></div>
 
       <div class="sub-tabs" id="seekerSubTabs">
         <button class="sub-tab active" data-subtab="seeker-apps">My Applications</button>
+        <button class="sub-tab" data-subtab="seeker-alerts">Job Alerts <span class="tab-count-pill" id="seekerAlertsTabCount">0</span></button>
         <button class="sub-tab" data-subtab="seeker-saved">Saved Jobs</button>
-        <button class="sub-tab" data-subtab="seeker-profile">My Profile &amp; Resume</button>
+        <button class="sub-tab" data-subtab="seeker-profile">Profile &amp; Resume Materials</button>
       </div>
 
+      <!-- Sub-tab 1: My Applications with Stage Filters -->
       <div id="seeker-apps" class="sub-panel active">
+        <div class="stage-filter-bar" id="seekerAppFilters">
+          <button type="button" class="chip active" data-app-filter="all">All Stages</button>
+          <button type="button" class="chip" data-app-filter="Applied">Applied</button>
+          <button type="button" class="chip" data-app-filter="Review">Review</button>
+          <button type="button" class="chip" data-app-filter="Interview">Interview</button>
+          <button type="button" class="chip" data-app-filter="Offer">Offer</button>
+          <button type="button" class="chip" data-app-filter="Closed">Rejected / Withdrawn</button>
+        </div>
         <div id="myApplicationsList" class="stack-list"></div>
       </div>
 
+      <!-- Sub-tab 2: Automated Job Alerts Aligned with Credentials -->
+      <div id="seeker-alerts" class="sub-panel">
+        <div class="card alerts-header-card">
+          <div>
+            <h3>Automated Job Alerts — Aligned With Your Credentials</h3>
+            <p class="muted" id="alertsCriteriaSummary">Matching open PHP (₱) positions against your profile skills, location, and expected salary.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnRefreshAlerts">Refresh Matches</button>
+        </div>
+        <div id="matchedJobAlertsList" class="jobs-grid mt-16"></div>
+      </div>
+
+      <!-- Sub-tab 3: Saved Jobs -->
       <div id="seeker-saved" class="sub-panel">
         <div id="savedJobsList" class="jobs-grid"></div>
       </div>
 
+      <!-- Sub-tab 4: Candidate Profile Highlights & Application Materials -->
       <div id="seeker-profile" class="sub-panel">
         <div class="two-col">
           <form class="card form-card" id="seekerProfileForm">
-            <h3>Candidate Profile</h3>
+            <h3>Candidate Profile Highlights</h3>
             <div class="form-group">
-              <label for="profHeadline">Headline</label>
-              <input type="text" id="profHeadline" placeholder="e.g. Full-Stack Node.js Developer" />
+              <label for="profHeadline">Professional Headline</label>
+              <input type="text" id="profHeadline" placeholder="e.g. Full-Stack Node.js & MongoDB Developer" />
             </div>
             <div class="form-group">
-              <label for="profBio">Bio</label>
-              <textarea id="profBio" rows="3" placeholder="Brief summary of your background..."></textarea>
+              <label for="profBio">Career Summary / Bio</label>
+              <textarea id="profBio" rows="3" placeholder="Highlight your core expertise, achievements, and career focus..."></textarea>
             </div>
-            <div class="form-row">
+            <div class="form-row three-col">
               <div class="form-group">
                 <label for="profLocation">Location (PH)</label>
                 <input type="text" id="profLocation" placeholder="Makati City / Remote PH" />
@@ -531,9 +605,13 @@
                 <label for="profExpYears">Experience (Years)</label>
                 <input type="number" id="profExpYears" min="0" max="60" />
               </div>
+              <div class="form-group">
+                <label for="profExpectedSalary">Expected Salary (₱/mo)</label>
+                <input type="number" id="profExpectedSalary" min="0" step="5000" placeholder="85000" />
+              </div>
             </div>
             <div class="form-group">
-              <label for="profSkills">Skills (comma-separated)</label>
+              <label for="profSkills">Core Skills &amp; Credentials (comma-separated — powers Job Alerts)</label>
               <input type="text" id="profSkills" placeholder="Node.js, Express, MongoDB, React" />
             </div>
             <div class="form-group">
@@ -546,179 +624,240 @@
                 <input type="url" id="profPortfolio" placeholder="https://myportfolio.dev" />
               </div>
               <div class="form-group">
-                <label for="profLinkedin">LinkedIn URL</label>
+                <label for="profLinkedin">LinkedIn Profile URL</label>
                 <input type="url" id="profLinkedin" placeholder="https://linkedin.com/in/..." />
               </div>
             </div>
-            <button type="submit" class="btn btn-pink">Save Profile</button>
+            <label class="checkbox-row">
+              <input type="checkbox" id="profOpenToWork" checked />
+              <span><strong>Open to Work</strong> — Show my profile highlight badge to verified employers in Talent Search</span>
+            </label>
+            <button type="submit" class="btn btn-pink">Save Profile Highlights</button>
           </form>
 
-          <div class="card form-card">
-            <h3>Upload Resume File</h3>
-            <p class="muted">Upload a PDF, DOC, or DOCX resume (max 5MB). It automatically updates your profile's resume link.</p>
-            <form id="resumeUploadForm">
-              <div class="form-group">
-                <label for="resumeFileInput">Select Resume File</label>
-                <input type="file" id="resumeFileInput" accept=".pdf,.doc,.docx" required />
-              </div>
-              <button type="submit" class="btn btn-primary">Upload Resume</button>
-            </form>
-            <div id="currentResumeInfo" class="resume-status muted"></div>
+          <div class="stack-col">
+            <div class="card form-card">
+              <h3>Application Materials (Resume / CV File)</h3>
+              <p class="muted">Upload a PDF, DOC, or DOCX resume (max 5MB). Uploaded materials automatically attach to your Easy Apply submissions.</p>
+              <form id="resumeUploadForm">
+                <div class="form-group">
+                  <label for="resumeFileInput">Select Resume Document</label>
+                  <input type="file" id="resumeFileInput" accept=".pdf,.doc,.docx" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Upload Resume File</button>
+              </form>
+              <div id="currentResumeInfo" class="resume-status muted"></div>
+            </div>
+
+            <div class="card form-card">
+              <h3>Profile Highlights Preview</h3>
+              <p class="muted">How recruiters see your skills &amp; readiness in Candidate Discovery:</p>
+              <div id="profileSkillsPreview" class="skills-wrap"></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 6: EMPLOYER DASHBOARD -->
-    <section id="view-employer" class="view-section">
+    <!-- VIEW 6A: EMPLOYER — POSTED JOBS & APPLICANTS -->
+    <section id="view-emp-jobs" class="view-section">
       <div class="section-header-banner">
         <div>
-          <span class="hero-kicker">Crew Captain Console</span>
-          <h2>Employer &amp; Applicant Tracking Dashboard</h2>
-          <p>Manage your company profile, publish PHP (₱) job openings, and advance candidates smoothly.</p>
+          <span class="hero-kicker">Employer Hiring Hub</span>
+          <h2>Posted Jobs &amp; Applicants</h2>
+          <p>Track hiring KPIs, review applicant materials, edit PHP (₱) listings, and manage your recruitment pipeline.</p>
         </div>
+        <button type="button" class="btn btn-pink btn-sm" data-goto-view="emp-create-job">+ Post a New Job</button>
       </div>
 
       <div class="analytics-grid" id="employerSummaryGrid"></div>
 
-      <div class="sub-tabs" id="employerSubTabs">
-        <button class="sub-tab active" data-subtab="emp-jobs">My Posted Jobs &amp; Applicants</button>
-        <button class="sub-tab" data-subtab="emp-create-job">Post a New Job</button>
-        <button class="sub-tab" data-subtab="emp-company">Company Profile</button>
+      <div id="employerJobsList" class="stack-list"></div>
+    </section>
+
+    <!-- VIEW 6B: EMPLOYER — POST A NEW JOB -->
+    <section id="view-emp-create-job" class="view-section">
+      <div class="section-header-banner">
+        <div>
+          <span class="hero-kicker">Employer Job Composer</span>
+          <h2>Post a New Job (PHP ₱)</h2>
+          <p>Publish a new verified opening with transparent monthly Philippine Peso salaries, skills, and requirements.</p>
+        </div>
+        <button type="button" class="btn btn-glass btn-sm" data-goto-view="emp-jobs">← Back to Posted Jobs</button>
       </div>
 
-      <div id="emp-jobs" class="sub-panel active">
-        <div id="employerJobsList" class="stack-list"></div>
+      <form class="card form-card" id="createJobForm">
+        <h3>Job Posting Details</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="jobTitle">Job Title *</label>
+            <input type="text" id="jobTitle" required placeholder="e.g. Senior Backend Engineer" />
+          </div>
+          <div class="form-group">
+            <label for="jobLocation">Location (PH) *</label>
+            <input type="text" id="jobLocation" required placeholder="e.g. BGC, Taguig or Remote (PH)" />
+          </div>
+        </div>
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label for="jobType">Job Type *</label>
+            <select id="jobType" required>
+              <option value="full-time">Full-Time</option>
+              <option value="part-time">Part-Time</option>
+              <option value="contract">Contract</option>
+              <option value="internship">Internship</option>
+              <option value="freelance">Freelance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="jobWorkMode">Work Mode</label>
+            <select id="jobWorkMode">
+              <option value="remote">Remote</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="onsite">Onsite</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="jobExpLevel">Experience Level</label>
+            <select id="jobExpLevel">
+              <option value="entry">Entry</option>
+              <option value="mid" selected>Mid</option>
+              <option value="senior">Senior</option>
+              <option value="lead">Lead</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label for="jobSalaryMin">Min Monthly Salary (₱ PHP) *</label>
+            <input type="number" id="jobSalaryMin" required min="0" placeholder="60000" />
+          </div>
+          <div class="form-group">
+            <label for="jobSalaryMax">Max Monthly Salary (₱ PHP) *</label>
+            <input type="number" id="jobSalaryMax" required min="0" placeholder="95000" />
+          </div>
+          <div class="form-group">
+            <label for="jobDeadline">Application Deadline</label>
+            <input type="date" id="jobDeadline" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="jobSkills">Required Skills (comma-separated) *</label>
+          <input type="text" id="jobSkills" required placeholder="Node.js, Express, MongoDB, Docker" />
+        </div>
+        <div class="form-group">
+          <label for="jobDescription">Job Description *</label>
+          <textarea id="jobDescription" rows="4" required minlength="20" placeholder="Describe the role, responsibilities, and team impact (min 20 chars)..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="jobRequirements">Key Requirements (one per line)</label>
+          <textarea id="jobRequirements" rows="3" placeholder="3+ years with Node.js&#10;Experience with MongoDB schema design"></textarea>
+        </div>
+        <button type="submit" class="btn btn-pink">Publish Job Posting</button>
+      </form>
+    </section>
+
+    <!-- VIEW 6C: EMPLOYER — IDENTIFY CANDIDATES -->
+    <section id="view-emp-talent" class="view-section">
+      <div class="section-header-banner">
+        <div>
+          <span class="hero-kicker">Talent Discovery</span>
+          <h2>Identify Suitable Candidates</h2>
+          <p>Search verified Filipino job seekers by technical skills, location, and experience years, and inspect their resumes.</p>
+        </div>
       </div>
 
-      <div id="emp-create-job" class="sub-panel">
-        <form class="card form-card" id="createJobForm">
-          <h3>Create Job Posting (PHP ₱)</h3>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="jobTitle">Job Title *</label>
-              <input type="text" id="jobTitle" required placeholder="e.g. Senior Backend Engineer" />
-            </div>
-            <div class="form-group">
-              <label for="jobLocation">Location (PH) *</label>
-              <input type="text" id="jobLocation" required placeholder="e.g. BGC, Taguig or Remote (PH)" />
-            </div>
+      <form class="card talent-filter-bar" id="talentSearchForm">
+        <div class="talent-filter-grid">
+          <div class="input-icon-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="talentSkillFilter" placeholder="Filter by skill (e.g. Node.js, React, AWS)" />
           </div>
-          <div class="form-row three-col">
-            <div class="form-group">
-              <label for="jobType">Job Type *</label>
-              <select id="jobType" required>
-                <option value="full-time">Full-Time</option>
-                <option value="part-time">Part-Time</option>
-                <option value="contract">Contract</option>
-                <option value="internship">Internship</option>
-                <option value="freelance">Freelance</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="jobWorkMode">Work Mode</label>
-              <select id="jobWorkMode">
-                <option value="remote">Remote</option>
-                <option value="hybrid">Hybrid</option>
-                <option value="onsite">Onsite</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="jobExpLevel">Experience Level</label>
-              <select id="jobExpLevel">
-                <option value="entry">Entry</option>
-                <option value="mid" selected>Mid</option>
-                <option value="senior">Senior</option>
-                <option value="lead">Lead</option>
-              </select>
-            </div>
+          <div class="input-icon-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <input type="text" id="talentLocationFilter" placeholder="Location (Makati, Cebu, Remote)" />
           </div>
-          <div class="form-row three-col">
-            <div class="form-group">
-              <label for="jobSalaryMin">Min Monthly Salary (₱ PHP) *</label>
-              <input type="number" id="jobSalaryMin" required min="0" placeholder="60000" />
-            </div>
-            <div class="form-group">
-              <label for="jobSalaryMax">Max Monthly Salary (₱ PHP) *</label>
-              <input type="number" id="jobSalaryMax" required min="0" placeholder="95000" />
-            </div>
-            <div class="form-group">
-              <label for="jobDeadline">Application Deadline</label>
-              <input type="date" id="jobDeadline" />
-            </div>
+          <input type="number" id="talentMinExpFilter" min="0" max="40" placeholder="Min Years Experience" />
+          <div class="talent-filter-actions">
+            <button type="submit" class="btn btn-pink btn-sm">Find Candidates</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnResetTalent">Reset</button>
           </div>
-          <div class="form-group">
-            <label for="jobSkills">Required Skills (comma-separated) *</label>
-            <input type="text" id="jobSkills" required placeholder="Node.js, Express, MongoDB, Docker" />
-          </div>
-          <div class="form-group">
-            <label for="jobDescription">Job Description *</label>
-            <textarea id="jobDescription" rows="4" required minlength="20" placeholder="Describe the role, team, and impact (min 20 chars)..."></textarea>
-          </div>
-          <div class="form-group">
-            <label for="jobRequirements">Key Requirements (one per line)</label>
-            <textarea id="jobRequirements" rows="3" placeholder="3+ years with Node.js&#10;Experience with MongoDB schema design"></textarea>
-          </div>
-          <button type="submit" class="btn btn-pink">Publish Job Posting</button>
-        </form>
+        </div>
+      </form>
+      <div class="results-header mt-16">
+        <span id="talentCountLabel">Loading suitable candidates...</span>
+      </div>
+      <div id="talentCandidatesList" class="companies-grid"></div>
+    </section>
+
+    <!-- VIEW 6D: EMPLOYER — COMPANY PROFILE -->
+    <section id="view-emp-company" class="view-section">
+      <div class="section-header-banner">
+        <div>
+          <span class="hero-kicker">Employer Branding</span>
+          <h2>Company Profile</h2>
+          <p>Keep your organization details, headquarters, and verification status up to date for prospective candidates.</p>
+        </div>
+        <button type="button" class="btn btn-pink btn-sm" id="btnOpenEmpPersonalProfile">Edit Recruiter Photo &amp; Nickname</button>
       </div>
 
-      <div id="emp-company" class="sub-panel">
-        <form class="card form-card" id="companyProfileForm">
+      <form class="card form-card" id="companyProfileForm">
+        <div class="form-head-inline">
           <h3>Employer Company Profile</h3>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="compName">Company Name *</label>
-              <input type="text" id="compName" required />
-            </div>
-            <div class="form-group">
-              <label for="compIndustry">Industry *</label>
-              <input type="text" id="compIndustry" required />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="compLocation">Location (PH) *</label>
-              <input type="text" id="compLocation" required />
-            </div>
-            <div class="form-group">
-              <label for="compSize">Company Size</label>
-              <select id="compSize">
-                <option value="1-10">1-10</option>
-                <option value="11-50">11-50</option>
-                <option value="51-200">51-200</option>
-                <option value="201-500">201-500</option>
-                <option value="501-1000">501-1000</option>
-                <option value="1000+">1000+</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="compWebsite">Website URL</label>
-              <input type="url" id="compWebsite" placeholder="https://company.ph" />
-            </div>
-            <div class="form-group">
-              <label for="compEmail">Contact Email</label>
-              <input type="email" id="compEmail" placeholder="careers@company.ph" />
-            </div>
+          <span id="empCompanyVerifyBadge"></span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="compName">Company Name *</label>
+            <input type="text" id="compName" required />
           </div>
           <div class="form-group">
-            <label for="compDescription">Company Description *</label>
-            <textarea id="compDescription" rows="4" required></textarea>
+            <label for="compIndustry">Industry *</label>
+            <input type="text" id="compIndustry" required />
           </div>
-          <button type="submit" class="btn btn-pink">Save Company Profile</button>
-        </form>
-      </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="compLocation">Location (PH) *</label>
+            <input type="text" id="compLocation" required />
+          </div>
+          <div class="form-group">
+            <label for="compSize">Company Size</label>
+            <select id="compSize">
+              <option value="1-10">1-10</option>
+              <option value="11-50">11-50</option>
+              <option value="51-200">51-200</option>
+              <option value="201-500">201-500</option>
+              <option value="501-1000">501-1000</option>
+              <option value="1000+">1000+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="compWebsite">Website URL</label>
+            <input type="url" id="compWebsite" placeholder="https://company.ph" />
+          </div>
+          <div class="form-group">
+            <label for="compEmail">Contact Email</label>
+            <input type="email" id="compEmail" placeholder="careers@company.ph" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="compDescription">Company Description *</label>
+          <textarea id="compDescription" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-pink">Save Company Profile</button>
+      </form>
     </section>
 
     <!-- VIEW 7: ADMIN PANEL -->
     <section id="view-admin" class="view-section">
       <div class="section-header-banner">
         <div>
-          <span class="hero-kicker">Fleet Admiral Console</span>
-          <h2>Admin Overview &amp; Moderation</h2>
-          <p>Real-time platform analytics, company verification, and user access control.</p>
+          <span class="hero-kicker">Platform Administration</span>
+          <h2>Admin Overview &amp; Governance Console</h2>
+          <p>Real-time MongoDB analytics, company verification, in-demand skills, and role-based user moderation.</p>
         </div>
       </div>
 
@@ -726,7 +865,7 @@
 
       <div class="two-col admin-tables">
         <div class="card">
-          <h3>Companies (Verification)</h3>
+          <h3>Companies (Verification Queue)</h3>
           <div id="adminCompaniesList" class="stack-list compact"></div>
         </div>
         <div class="card">
@@ -736,7 +875,18 @@
       </div>
 
       <div class="card mt-16">
-        <h3>User Management</h3>
+        <div class="admin-table-toolbar">
+          <h3>User Management Directory</h3>
+          <div class="admin-toolbar-filters">
+            <input type="text" id="adminUserSearch" placeholder="Search name or email..." />
+            <select id="adminUserRoleFilter">
+              <option value="">All Roles</option>
+              <option value="job_seeker">Job Seeker</option>
+              <option value="employer">Employer</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+        </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
@@ -755,7 +905,7 @@
     </section>
   </main>
 
-  <!-- MODAL: JOB DETAIL & APPLY -->
+  <!-- MODAL: JOB DETAIL & EASY APPLY (Used from Saved Jobs / Job Alerts) -->
   <div class="modal-backdrop hidden" id="jobDetailModal">
     <div class="modal-dialog modal-lg">
       <div class="modal-header">
@@ -769,17 +919,168 @@
     </div>
   </div>
 
-  <!-- MODAL: EMPLOYER APPLICANTS ATS -->
+  <!-- MODAL: EMPLOYER APPLICANTS REVIEW & ATS TRACKING -->
   <div class="modal-backdrop hidden" id="applicantsModal">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
       <div class="modal-header">
         <div>
-          <h3 id="applicantsModalTitle">Job Applicants</h3>
+          <h3 id="applicantsModalTitle">Applicant Review &amp; Tracking</h3>
           <p class="muted" id="applicantsModalSummary"></p>
         </div>
         <button class="icon-btn" data-close-modal="applicantsModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body" id="applicantsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT JOB POSTING (Full Employer CRUD) -->
+  <div class="modal-backdrop hidden" id="editJobModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3>Edit Job Posting</h3>
+          <p class="muted">Update title, location, PHP (₱) salary range, skills, or hiring status.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="editJobModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="editJobForm">
+          <input type="hidden" id="editJobId" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editJobTitle">Job Title *</label>
+              <input type="text" id="editJobTitle" required />
+            </div>
+            <div class="form-group">
+              <label for="editJobLocation">Location *</label>
+              <input type="text" id="editJobLocation" required />
+            </div>
+          </div>
+          <div class="form-row three-col">
+            <div class="form-group">
+              <label for="editJobType">Job Type</label>
+              <select id="editJobType">
+                <option value="full-time">Full-Time</option>
+                <option value="part-time">Part-Time</option>
+                <option value="contract">Contract</option>
+                <option value="internship">Internship</option>
+                <option value="freelance">Freelance</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="editJobWorkMode">Work Mode</label>
+              <select id="editJobWorkMode">
+                <option value="remote">Remote</option>
+                <option value="hybrid">Hybrid</option>
+                <option value="onsite">Onsite</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="editJobStatus">Status</label>
+              <select id="editJobStatus">
+                <option value="open">Open</option>
+                <option value="closed">Closed</option>
+                <option value="draft">Draft</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editJobSalaryMin">Min Monthly Salary (₱ PHP) *</label>
+              <input type="number" id="editJobSalaryMin" required min="0" />
+            </div>
+            <div class="form-group">
+              <label for="editJobSalaryMax">Max Monthly Salary (₱ PHP) *</label>
+              <input type="number" id="editJobSalaryMax" required min="0" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="editJobSkills">Required Skills (comma-separated) *</label>
+            <input type="text" id="editJobSkills" required />
+          </div>
+          <div class="form-group">
+            <label for="editJobDescription">Job Description *</label>
+            <textarea id="editJobDescription" rows="4" required minlength="20"></textarea>
+          </div>
+          <div style="display:flex; gap:10px; justify-content:flex-end;">
+            <button type="button" class="btn btn-ghost" data-close-modal="editJobModal">Cancel</button>
+            <button type="submit" class="btn btn-pink">Save Job Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ACCOUNT / EMPLOYER PROFILE (PHOTO & NICKNAME) -->
+  <div class="modal-backdrop hidden" id="accountProfileModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3>My Account Profile &amp; Display Settings</h3>
+          <p class="muted">Attach a profile photo and set an optional display nickname (e.g., HR Elena).</p>
+        </div>
+        <button class="icon-btn" data-close-modal="accountProfileModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="account-profile-preview" id="accountProfilePreview"></div>
+
+        <form id="avatarUploadForm" class="avatar-upload-box">
+          <div class="form-group" style="margin-bottom:0; flex:1;">
+            <label for="avatarFileInput">Attach / Upload Profile Photo (JPG, PNG, WEBP — max 3MB)</label>
+            <input type="file" id="avatarFileInput" accept=".jpg,.jpeg,.png,.webp" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Upload Photo</button>
+        </form>
+
+        <form id="accountProfileForm" style="margin-top:16px;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="accNickname">Nickname / Display Name (Optional)</label>
+              <input type="text" id="accNickname" placeholder="e.g. HR Elena" maxlength="60" />
+            </div>
+            <div class="form-group">
+              <label for="accFullName">Full Name *</label>
+              <input type="text" id="accFullName" required minlength="2" maxlength="100" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="accJobTitle">Role Title / Headline</label>
+            <input type="text" id="accJobTitle" placeholder="e.g. Senior Technical Recruiter" maxlength="100" />
+          </div>
+          <div style="display:flex; gap:10px; justify-content:flex-end;">
+            <button type="button" class="btn btn-ghost" data-close-modal="accountProfileModal">Cancel</button>
+            <button type="submit" class="btn btn-pink">Save Profile</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VISUAL RESUME / CV VIEWER -->
+  <div class="modal-backdrop hidden" id="cvViewerModal">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <div>
+          <h3 id="cvModalTitle">Candidate Resume / CV Preview</h3>
+          <p class="muted" id="cvModalSub"></p>
+        </div>
+        <button class="icon-btn" data-close-modal="cvViewerModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="cvModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: INTERACTIVE PORTFOLIO VIEWER -->
+  <div class="modal-backdrop hidden" id="portfolioViewerModal">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <div>
+          <h3 id="portfolioModalTitle">Candidate Portfolio Showcase</h3>
+          <p class="muted" id="portfolioModalSub"></p>
+        </div>
+        <button class="icon-btn" data-close-modal="portfolioViewerModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="portfolioModalBody"></div>
     </div>
   </div>
 
@@ -790,7 +1091,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="/images/jobhunters-logo.jpg" alt="JobHunters" class="footer-logo" />
-        <span><strong>JobHunters PH</strong> — Express.js + MongoDB Recruitment Portal (PHP ₱)</span>
+        <span><strong>JobHunters PH</strong> — Smart Job Recruitment &amp; ATS Portal (PHP ₱)</span>
       </div>
       <div class="footer-links">
         <a href="/api/health" target="_blank" rel="noopener">API Health</a>

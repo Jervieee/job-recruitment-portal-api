@@ -9,6 +9,11 @@ if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }
 
+const avatarUploadDir = path.join(process.cwd(), 'uploads', 'avatars');
+if (!fs.existsSync(avatarUploadDir)) {
+  fs.mkdirSync(avatarUploadDir, { recursive: true });
+}
+
 const allowedExtensions = ['.pdf', '.doc', '.docx'];
 const allowedMimeTypes = [
   'application/pdf',
@@ -47,4 +52,35 @@ const uploadResume = multer({
   },
 });
 
-module.exports = { uploadResume };
+const allowedAvatarExts = ['.jpg', '.jpeg', '.png', '.webp'];
+const allowedAvatarMimes = ['image/jpeg', 'image/png', 'image/webp'];
+
+const avatarStorage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, avatarUploadDir);
+  },
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    const userId = req.user ? req.user._id.toString() : 'anon';
+    const uniqueSuffix = `${Date.now()}-${Math.round(Math.random() * 1e6)}`;
+    cb(null, `avatar-${userId}-${uniqueSuffix}${ext}`);
+  },
+});
+
+const avatarFilter = (req, file, cb) => {
+  const ext = path.extname(file.originalname).toLowerCase();
+  if (allowedAvatarExts.includes(ext) && allowedAvatarMimes.includes(file.mimetype)) {
+    return cb(null, true);
+  }
+  return cb(new AppError('Only JPG, PNG, and WEBP profile photos are allowed.', 400), false);
+};
+
+const uploadAvatar = multer({
+  storage: avatarStorage,
+  fileFilter: avatarFilter,
+  limits: {
+    fileSize: 3 * 1024 * 1024,
+  },
+});
+
+module.exports = { uploadResume, uploadAvatar };

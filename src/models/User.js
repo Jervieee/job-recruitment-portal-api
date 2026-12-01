@@ -14,6 +14,24 @@ const userSchema = new mongoose.Schema(
       minlength: [2, 'Name must be at least 2 characters'],
       maxlength: [100, 'Name cannot exceed 100 characters'],
     },
+    nickname: {
+      type: String,
+      trim: true,
+      maxlength: [60, 'Nickname cannot exceed 60 characters'],
+      default: '',
+    },
+    jobTitle: {
+      type: String,
+      trim: true,
+      maxlength: [100, 'Job title cannot exceed 100 characters'],
+      default: '',
+    },
+    avatarUrl: {
+      type: String,
+      trim: true,
+      maxlength: [500, 'Avatar URL cannot exceed 500 characters'],
+      default: '',
+    },
     email: {
       type: String,
       required: [true, 'Email address is required'],

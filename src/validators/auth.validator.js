@@ -51,8 +51,37 @@ const updatePasswordValidator = [
     .withMessage('New password must contain at least one letter and one number'),
 ];
 
+const updateMeValidator = [
+  body('name')
+    .optional()
+    .trim()
+    .isLength({ min: 2, max: 100 })
+    .withMessage('Name must be between 2 and 100 characters'),
+  body('nickname')
+    .optional()
+    .isString()
+    .trim()
+    .isLength({ max: 60 })
+    .withMessage('Nickname cannot exceed 60 characters'),
+  body('jobTitle')
+    .optional()
+    .isString()
+    .trim()
+    .isLength({ max: 100 })
+    .withMessage('Job title cannot exceed 100 characters'),
+  body('avatarUrl')
+    .optional({ checkFalsy: true })
+    .custom((val) => {
+      if (!val) return true;
+      if (val.startsWith('/uploads/avatars/') || val.startsWith('/images/')) return true;
+      return /^https?:\/\/.+/.test(val);
+    })
+    .withMessage('Avatar URL must be a valid http(s) URL or uploaded photo path'),
+];
+
 module.exports = {
   registerValidator,
   loginValidator,
   updatePasswordValidator,
+  updateMeValidator,
 };

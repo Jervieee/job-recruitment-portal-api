@@ -108,9 +108,52 @@ const updatePassword = asyncHandler(async (req, res, next) => {
   });
 });
 
+const updateMe = asyncHandler(async (req, res) => {
+  const allowedFields = ['name', 'nickname', 'jobTitle', 'avatarUrl'];
+  const payload = {};
+  for (const field of allowedFields) {
+    if (req.body[field] !== undefined) {
+      payload[field] = req.body[field];
+    }
+  }
+
+  const user = await User.findByIdAndUpdate(
+    req.user._id,
+    { $set: payload },
+    { new: true, runValidators: true }
+  );
+
+  return sendSuccess(res, {
+    statusCode: 200,
+    message: 'Account profile updated successfully',
+    data: { user },
+  });
+});
+
+const uploadMyAvatar = asyncHandler(async (req, res, next) => {
+  if (!req.file) {
+    return next(new AppError('Please upload a JPG, PNG, or WEBP profile photo.', 400));
+  }
+
+  const avatarUrl = `/uploads/avatars/${req.file.filename}`;
+  const user = await User.findByIdAndUpdate(
+    req.user._id,
+    { $set: { avatarUrl } },
+    { new: true }
+  );
+
+  return sendSuccess(res, {
+    statusCode: 200,
+    message: 'Profile photo uploaded successfully',
+    data: { user, avatarUrl },
+  });
+});
+
 module.exports = {
   register,
   login,
   getMe,
+  updateMe,
+  uploadMyAvatar,
   updatePassword,
 };

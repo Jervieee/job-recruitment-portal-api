@@ -27,12 +27,16 @@ const seedData = async ({ silent = false } = {}) => {
     },
     {
       name: 'Elena Vance',
+      nickname: 'HR Elena',
+      jobTitle: 'Senior Technical Recruiter',
       email: 'hr@techflow.io',
       password: 'Employer@123',
       role: 'employer',
     },
     {
       name: 'Marcus Sterling',
+      nickname: 'HR Marcus',
+      jobTitle: 'Head of Talent Acquisition',
       email: 'talent@cloudscale.dev',
       password: 'Employer@123',
       role: 'employer',
@@ -136,6 +140,27 @@ const seedData = async ({ silent = false } = {}) => {
       experienceYears: 6,
       expectedSalary: 135000,
       portfolioUrl: 'https://bobchen.io',
+      linkedinUrl: 'https://linkedin.com/in/bobchen-devops',
+      githubUrl: 'https://github.com/bobchen-cloud',
+      education: [
+        {
+          institution: 'University of San Carlos — Cebu',
+          degree: 'B.S. Information Technology',
+          fieldOfStudy: 'Distributed Systems',
+          startYear: 2016,
+          endYear: 2020,
+        },
+      ],
+      experience: [
+        {
+          company: 'Pacific Cloud Systems',
+          title: 'Senior DevOps & Backend Engineer',
+          location: 'Cebu IT Park, Cebu City',
+          startDate: new Date('2021-03-01'),
+          current: true,
+          description: 'Architected multi-region Kubernetes clusters and Node.js/Python microservices handling 2M+ daily requests.',
+        },
+      ],
       isOpenToWork: true,
     },
     {
@@ -148,6 +173,28 @@ const seedData = async ({ silent = false } = {}) => {
       location: 'Quezon City, Metro Manila',
       experienceYears: 1,
       expectedSalary: 42000,
+      portfolioUrl: 'https://carolmendoza.design',
+      linkedinUrl: 'https://linkedin.com/in/carolmendoza-ui',
+      githubUrl: 'https://github.com/carolmendoza-dev',
+      education: [
+        {
+          institution: 'University of the Philippines Diliman',
+          degree: 'B.S. Computer Science',
+          fieldOfStudy: 'Web & UI Engineering',
+          startYear: 2021,
+          endYear: 2025,
+        },
+      ],
+      experience: [
+        {
+          company: 'Manila Digital Lab',
+          title: 'Frontend Developer Intern',
+          location: 'Quezon City, Metro Manila',
+          startDate: new Date('2025-02-01'),
+          current: true,
+          description: 'Built responsive React component libraries, interactive dashboards, and accessible mobile-first UI screens.',
+        },
+      ],
       isOpenToWork: true,
     },
   ]);

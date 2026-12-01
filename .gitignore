@@ -3,6 +3,11 @@ node_modules/
 coverage/
 uploads/resumes/*
 !uploads/resumes/.gitkeep
+uploads/avatars/*
+!uploads/avatars/.gitkeep
+.postman/
+postman/
+*.zip
 npm-debug.log*
 .DS_Store
 Thumbs.db
