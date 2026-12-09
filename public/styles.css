@@ -3111,3 +3111,230 @@ textarea:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* Grand Line login and registration scene */
+body:has(#view-auth.active) {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.82), transparent 55%),
+    linear-gradient(180deg, #bdeeff 0%, #e7f8ff 58%, #fff1e6 100%);
+}
+
+body:has(#view-auth.active) .navbar {
+  background-color: #173b60;
+  background-image: repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 2px, transparent 2px 12px), linear-gradient(100deg, #163354, #24547b 55%, #173354);
+  border-bottom: 5px solid #9b6335;
+  box-shadow: 0 6px 0 rgba(83, 51, 33, 0.18), 0 12px 28px rgba(17, 53, 83, 0.2);
+}
+
+main.container.main-content:has(#view-auth.active) {
+  width: 100%;
+  max-width: 1540px;
+  padding-inline: clamp(14px, 2.5vw, 38px);
+}
+
+#view-auth .landing-grid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(430px, 0.92fr);
+  gap: clamp(18px, 2.2vw, 34px);
+  max-width: 1460px;
+  min-height: min(740px, calc(100vh - 150px));
+  margin: 22px auto 34px;
+  align-items: stretch;
+}
+
+#view-auth .landing-hero {
+  min-height: 650px;
+  padding: 26px;
+  justify-content: flex-end;
+  background:
+    linear-gradient(180deg, rgba(33, 151, 209, 0.12), rgba(18, 75, 121, 0.12) 56%, rgba(16, 48, 78, 0.2)),
+    url('/images/hero-grandline.jpg') center/cover no-repeat;
+  border: 5px solid #f2c47c;
+  border-radius: 24px;
+  box-shadow: 0 16px 36px rgba(23, 68, 102, 0.2), inset 0 0 0 2px rgba(255,255,255,.48);
+}
+
+#view-auth .hero-content-layer {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.login-mascot-hero {
+  position: absolute;
+  z-index: 1;
+  width: clamp(250px, 36vw, 420px);
+  max-height: 64%;
+  object-fit: contain;
+  left: 50%;
+  top: 2%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 12px 18px rgba(15, 51, 76, 0.3));
+  animation: loginMascotWave 2.8s ease-in-out infinite;
+  transform-origin: 50% 92%;
+}
+
+@keyframes loginMascotWave {
+  0%, 100% { rotate: -1deg; }
+  50% { rotate: 1deg; }
+}
+
+.login-wood-sign {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 700px);
+  padding: 18px 22px 14px;
+  color: #513420;
+  text-align: center;
+  background:
+    repeating-linear-gradient(4deg, rgba(117, 67, 32, 0.055) 0 2px, transparent 2px 13px),
+    linear-gradient(180deg, #ffe6b8, #e9b877 48%, #f7d49c);
+  border: 5px solid #916039;
+  border-radius: 12px 19px 10px 17px;
+  box-shadow: 0 8px 0 #70482d, 0 14px 24px rgba(17, 53, 83, 0.22), inset 0 0 0 2px rgba(255,255,255,.42);
+  transform: rotate(-0.8deg);
+}
+
+.login-wood-sign::before,
+.login-wood-sign::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  color: #efa84b;
+  font-size: 1.7rem;
+  text-shadow: 0 2px #fff3cf;
+  transform: translateY(-50%);
+}
+
+.login-wood-sign::before { left: 8px; }
+.login-wood-sign::after { right: 8px; }
+
+.login-wood-sign h1 {
+  margin: 0 auto 12px;
+  color: #553722;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: clamp(1.55rem, 2.6vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-shadow: 0 1px rgba(255,255,255,.5);
+}
+
+.login-wood-sign h1 span { color: #d95070; }
+
+.login-hero-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid rgba(105, 66, 36, 0.24);
+  padding-top: 11px;
+}
+
+.login-hero-benefits > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #563d2b;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.login-hero-benefits > div + div { border-left: 1px solid rgba(105, 66, 36, 0.24); }
+.login-hero-benefits strong { color: #2279aa; font-size: 1.35rem; }
+
+#view-auth .auth-panel-card {
+  align-self: center;
+  min-height: 610px;
+  padding: clamp(24px, 3vw, 42px);
+  color: #513b2a;
+  background:
+    radial-gradient(circle at 8px 8px, rgba(190, 145, 88, .08) 1px, transparent 1.5px) 0 0 / 17px 17px,
+    linear-gradient(155deg, #fffaf0, #f9e9ca);
+  border: 5px solid #9b6a3e;
+  border-radius: 18px 26px 17px 24px;
+  box-shadow: 0 9px 0 #754b30, 0 20px 38px rgba(33, 68, 93, 0.2), inset 0 0 0 2px rgba(255,255,255,.6);
+}
+
+#view-auth .auth-panel-head { text-align: center; }
+#view-auth .auth-pill-tag {
+  color: #276c96;
+  background: #e2f6ff;
+  border: 1px solid #abdff4;
+}
+
+#view-auth .auth-panel-head h2 {
+  display: block;
+  margin: 12px 0 8px;
+  padding: 10px 16px;
+  color: #553722;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  line-height: 1.15;
+  background: linear-gradient(180deg, #f3d197, #dfaa68);
+  border: 2px solid #a77542;
+  border-radius: 8px;
+  box-shadow: inset 0 2px rgba(255,255,255,.5), 0 3px 0 rgba(117,75,48,.18);
+}
+
+#view-auth .auth-panel-head p { color: #725b46; }
+#view-auth .auth-switch {
+  margin: 18px 0;
+  padding: 4px;
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid #d9bd91;
+  border-radius: 999px;
+}
+
+#view-auth .auth-switch .sub-tab { color: #41627c; border-radius: 999px; }
+#view-auth .auth-switch .sub-tab.active {
+  color: #fff;
+  background: linear-gradient(135deg, #398fbd, #22648f);
+  box-shadow: 0 4px 10px rgba(34, 100, 143, .25);
+}
+
+#view-auth .form-group label { color: #59432f; }
+#view-auth input,
+#view-auth select {
+  background-color: rgba(255, 255, 255, .82);
+  border-color: #d9bd91;
+  border-radius: 11px;
+}
+
+#view-auth .demo-box {
+  margin-top: 17px;
+  border-top-color: #d7b889;
+}
+
+#view-auth .demo-title { color: #286b93; }
+#view-auth .demo-chip {
+  background: rgba(255,255,255,.7);
+  border-color: #dfc49b;
+  border-radius: 12px;
+}
+
+@media (max-width: 960px) {
+  #view-auth .landing-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 720px;
+    min-height: auto;
+  }
+  #view-auth .landing-hero { min-height: 520px; }
+  #view-auth .auth-panel-card { min-height: auto; }
+  .login-mascot-hero { width: clamp(220px, 42vw, 330px); }
+}
+
+@media (max-width: 560px) {
+  #view-auth .landing-grid { margin-top: 12px; padding-inline: 0; }
+  #view-auth .landing-hero { min-height: 420px; padding: 14px; }
+  .login-mascot-hero { width: min(78vw, 285px); top: 0; }
+  .login-wood-sign { padding: 15px 15px 12px; border-width: 4px; }
+  .login-wood-sign h1 { font-size: 1.55rem; }
+  .login-hero-benefits > div { gap: 4px; font-size: .68rem; }
+  #view-auth .auth-panel-card { padding: 22px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-mascot-hero { animation: none; }
+}
