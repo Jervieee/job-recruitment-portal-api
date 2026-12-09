@@ -2554,6 +2554,7 @@
   const init = async () => {
     bindEvents();
     await loadCurrentUser();
+    if (state.user) showWelcomeMascot();
     await loadCompanies();
     if (!state.user) switchView('auth');
     else if (state.user.role === 'employer') switchView('emp-jobs');
