@@ -3120,10 +3120,61 @@ body:has(#view-auth.active) {
 }
 
 body:has(#view-auth.active) .navbar {
-  background-color: #173b60;
-  background-image: repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 2px, transparent 2px 12px), linear-gradient(100deg, #163354, #24547b 55%, #173354);
-  border-bottom: 5px solid #9b6335;
-  box-shadow: 0 6px 0 rgba(83, 51, 33, 0.18), 0 12px 28px rgba(17, 53, 83, 0.2);
+  background: linear-gradient(110deg, #13243e, #172944 55%, #13243e);
+  border-bottom: 1px solid rgba(116, 208, 239, 0.72);
+  box-shadow: 0 6px 22px rgba(17, 53, 83, 0.18);
+}
+
+.navbar .nav-inner {
+  width: 100%;
+  max-width: 1520px;
+  min-height: 88px;
+  gap: 24px;
+}
+
+.navbar .brand-logo-img {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+}
+
+.navbar .nav-tabs {
+  gap: 6px;
+  padding: 5px 6px;
+  background: rgba(255,255,255,.075);
+  border: 1px solid rgba(255,255,255,.11);
+  box-shadow: inset 0 1px rgba(255,255,255,.04);
+}
+
+.navbar .nav-tab {
+  padding: 9px 15px;
+  font-size: .88rem;
+}
+
+.navbar .nav-auth {
+  margin-left: 5px;
+  padding-left: 14px;
+  border-left-color: rgba(255,255,255,.13);
+}
+
+.navbar .nav-auth .btn {
+  min-height: 46px;
+  padding-inline: 22px;
+  border-radius: 14px;
+}
+
+.navbar .nav-auth .btn-pink {
+  background: linear-gradient(135deg, #f17e9a, #db5277);
+  box-shadow: 0 5px 16px rgba(219,82,119,.24);
+}
+
+@media (max-width: 760px) {
+  .navbar .nav-inner { min-height: 76px; gap: 10px; }
+  .navbar .brand-tag { display: none; }
+  .navbar .brand-logo-img { width: 46px; height: 46px; }
+  .navbar .nav-tab { padding: 8px 10px; font-size: .8rem; }
+  .navbar .nav-auth { padding-left: 8px; margin-left: 0; }
+  .navbar .nav-auth .btn { min-height: 40px; padding-inline: 13px; }
 }
 
 main.container.main-content:has(#view-auth.active) {
