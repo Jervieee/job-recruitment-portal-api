@@ -66,6 +66,34 @@ const getDashboardStats = asyncHandler(async (req, res) => {
   });
 });
 
+const listJobs = asyncHandler(async (req, res) => {
+  const { status = 'all', keyword = '' } = req.query;
+  const { page, limit, skip } = getPagination(req.query, 50, 100);
+  const filter = {};
+  if (status !== 'all') filter.status = status;
+  if (keyword) {
+    const escaped = String(keyword).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(escaped, 'i');
+    filter.$or = [{ title: regex }, { location: regex }, { description: regex }];
+  }
+
+  const [jobs, total] = await Promise.all([
+    Job.find(filter)
+      .populate('company', 'name industry location isVerified')
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit),
+    Job.countDocuments(filter),
+  ]);
+
+  return sendSuccess(res, {
+    statusCode: 200,
+    message: 'Job postings fetched successfully',
+    data: { jobs },
+    meta: buildPaginationMeta({ page, limit, total }),
+  });
+});
+
 const listUsers = asyncHandler(async (req, res) => {
   const { role, isActive, keyword } = req.query;
   const { page, limit, skip } = getPagination(req.query, 10, 50);
@@ -141,6 +169,7 @@ const verifyCompany = asyncHandler(async (req, res, next) => {
 
 module.exports = {
   getDashboardStats,
+  listJobs,
   listUsers,
   updateUser,
   verifyCompany,

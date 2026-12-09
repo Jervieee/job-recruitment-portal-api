@@ -1862,7 +1862,7 @@
       const keyword = $('adminJobSearch')?.value.trim() || '';
       const params = new URLSearchParams({ limit: '50', status, sort: 'newest' });
       if (keyword) params.set('keyword', keyword);
-      const res = await api(`/jobs?${params.toString()}`);
+      const res = await api(`/admin/jobs?${params.toString()}`);
       const jobs = res.data.jobs || [];
       if (!jobs.length) {
         list.innerHTML = '<div class="empty-state">No job postings match these filters.</div>';

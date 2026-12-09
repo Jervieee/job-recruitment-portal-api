@@ -12,6 +12,7 @@ const router = express.Router();
 router.use(protect, authorize('admin'));
 
 router.get('/stats', adminController.getDashboardStats);
+router.get('/jobs', adminController.listJobs);
 router.get('/users', adminController.listUsers);
 router.patch('/users/:id', updateUserValidator, validate, adminController.updateUser);
 router.patch(
