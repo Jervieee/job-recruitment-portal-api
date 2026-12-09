@@ -262,7 +262,7 @@
 
     // Hide public marketing tabs for Employers so their 4 dedicated pages own the navbar cleanly
     $('tabCompanies').classList.add('hidden');
-    $('tabAbout').classList.toggle('hidden', isEmployer || isAdmin);
+    $('tabAbout').classList.toggle('hidden', isSeeker || isEmployer || isAdmin);
     $('tabContact').classList.toggle('hidden', isEmployer || isAdmin);
 
     if (loggedIn) {
