@@ -1,28 +1,28 @@
 :root {
-  /* One Piece Ocean Blue & Sakura Pink Design System */
-  --sea-midnight: #07152d;
-  --sea-deep: #0b1f3f;
-  --sea-royal: #134074;
-  --sea-blue: #2563eb;
-  --sea-sky: #38bdf8;
-  --sea-soft: #e0f2fe;
+  /* Chopper-inspired ocean blue, cherry pink, and warm caramel palette */
+  --sea-midnight: #102340;
+  --sea-deep: #173354;
+  --sea-royal: #23618b;
+  --sea-blue: #249bd0;
+  --sea-sky: #51c8e8;
+  --sea-soft: #e7f8fd;
 
-  --sakura: #ec4899;
-  --sakura-dark: #db2777;
-  --sakura-light: #f472b6;
-  --sakura-glow: #f9a8d4;
-  --sakura-soft: #fdf2f8;
-  --sakura-border: #fbcfe8;
+  --sakura: #ef7590;
+  --sakura-dark: #d95677;
+  --sakura-light: #ff9caf;
+  --sakura-glow: #ffc1cd;
+  --sakura-soft: #fff0f3;
+  --sakura-border: #ffd0d9;
 
-  --gold: #f59e0b;
-  --gold-soft: #fffbeb;
+  --gold: #e5a33a;
+  --gold-soft: #fff5df;
 
-  --bg: #eef4fc;
-  --surface: #ffffff;
-  --surface-alt: #f7fbff;
-  --text: #0f172a;
-  --muted: #5a6a85;
-  --border: #d8e5f6;
+  --bg: #f1f8fb;
+  --surface: #fffefa;
+  --surface-alt: #f8fcfd;
+  --text: #16283d;
+  --muted: #62758a;
+  --border: #d9e8ee;
 
   --success: #059669;
   --success-soft: #ecfdf5;
@@ -34,8 +34,8 @@
   --info-soft: #e0f2fe;
 
   --radius: 16px;
-  --shadow: 0 6px 22px rgba(11, 31, 63, 0.06);
-  --shadow-lg: 0 24px 56px rgba(11, 31, 63, 0.2);
+  --shadow: 0 6px 22px rgba(17, 53, 83, 0.07);
+  --shadow-lg: 0 24px 56px rgba(17, 53, 83, 0.18);
 }
 
 * {
@@ -46,9 +46,9 @@ body {
   margin: 0;
   font-family: "Segoe UI Variable Display", "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
   background:
-    radial-gradient(circle at 6% 2%, rgba(56, 189, 248, 0.2), transparent 38%),
-    radial-gradient(circle at 94% 8%, rgba(236, 72, 153, 0.18), transparent 36%),
-    radial-gradient(circle at 50% 95%, rgba(37, 99, 235, 0.1), transparent 45%),
+    radial-gradient(circle at 6% 2%, rgba(81, 200, 232, 0.24), transparent 38%),
+    radial-gradient(circle at 94% 8%, rgba(239, 117, 144, 0.18), transparent 36%),
+    radial-gradient(circle at 50% 95%, rgba(229, 163, 58, 0.08), transparent 45%),
     var(--bg);
   color: var(--text);
   line-height: 1.55;
@@ -73,7 +73,7 @@ body {
   width: 12px;
   height: 16px;
   border-radius: 80% 10% 80% 10%;
-  background: linear-gradient(135deg, rgba(244, 114, 182, 0.42), rgba(251, 207, 232, 0.22));
+  background: linear-gradient(135deg, rgba(81, 200, 232, 0.36), rgba(255, 156, 175, 0.3));
   animation: petalFall 18s linear infinite;
 }
 
@@ -469,7 +469,7 @@ body {
 
 .landing-hero {
   background:
-    linear-gradient(135deg, rgba(7, 21, 45, 0.9) 0%, rgba(19, 64, 116, 0.82) 52%, rgba(157, 23, 77, 0.84) 100%),
+    linear-gradient(135deg, rgba(13, 45, 76, 0.88) 0%, rgba(28, 112, 157, 0.78) 52%, rgba(196, 77, 112, 0.8) 100%),
     url('/images/hero-grandline.jpg') center/cover no-repeat;
   color: #fff;
   border-radius: 28px;
@@ -960,7 +960,7 @@ body {
 .hero-banner,
 .section-header-banner {
   background:
-    linear-gradient(125deg, rgba(7, 21, 45, 0.92) 0%, rgba(19, 64, 116, 0.85) 56%, rgba(190, 24, 93, 0.86) 100%),
+    linear-gradient(125deg, rgba(16, 48, 78, 0.94) 0%, rgba(35, 112, 151, 0.86) 56%, rgba(210, 96, 122, 0.86) 100%),
     url('/images/hero-grandline.jpg') center/cover no-repeat;
   color: #fff;
   padding: 28px 32px;
@@ -1062,7 +1062,7 @@ body {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 20px;
   padding: 22px;
   box-shadow: var(--shadow);
 }
@@ -1604,8 +1604,8 @@ textarea:focus {
 .metric-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--sakura);
-  border-radius: var(--radius);
+  border-top: 3px solid var(--gold);
+  border-radius: 18px;
   padding: 18px 20px;
   box-shadow: var(--shadow);
 }

@@ -1903,11 +1903,10 @@
   };
 
   // ---------- AUTH HANDLER ----------
-  const handleAuthSuccess = async (token, msg) => {
+  const handleAuthSuccess = async (token) => {
     state.token = token;
     localStorage.setItem('jp_token', token);
     await loadCurrentUser();
-    showToast(msg, 'success');
     showWelcomeMascot();
 
     if (state.user?.role === 'employer') switchView('emp-jobs');
@@ -2107,7 +2106,7 @@
               password: btn.dataset.demoPass,
             }),
           });
-          await handleAuthSuccess(res.data.token, `Welcome, ${res.data.user.name}!`);
+          await handleAuthSuccess(res.data.token);
         } catch (err) {
           showToast(err.message, 'error');
         }
@@ -2125,7 +2124,7 @@
             password: $('loginPassword').value,
           }),
         });
-        await handleAuthSuccess(res.data.token, `Welcome back, ${res.data.user.name}!`);
+        await handleAuthSuccess(res.data.token);
       } catch (err) {
         showToast(err.message, 'error');
       }
@@ -2144,7 +2143,7 @@
             role: $('regRole').value,
           }),
         });
-        await handleAuthSuccess(res.data.token, `Account created! Welcome, ${res.data.user.name}.`);
+        await handleAuthSuccess(res.data.token);
       } catch (err) {
         showToast(err.message, 'error');
       }
