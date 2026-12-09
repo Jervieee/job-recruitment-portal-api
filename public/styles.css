@@ -1959,14 +1959,18 @@ textarea:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 22px;
   flex-wrap: nowrap;
+  min-height: 78px;
 }
 
 .nav-tabs {
-  gap: 7px;
+  gap: 6px;
   flex-wrap: nowrap;
-  margin-inline: auto;
+  margin: 0 auto 0 clamp(18px, 4vw, 64px);
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .brand-tag {
@@ -1977,16 +1981,19 @@ textarea:focus {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 8px 14px;
-  font-size: 0.84rem;
+  padding: 8px 13px;
+  font-size: 0.82rem;
   white-space: nowrap;
 }
 
 #tabAbout,
 #tabContact {
-  min-width: 108px;
+  min-width: 98px;
   justify-content: center;
 }
+
+.nav-auth { margin-left: auto; flex-shrink: 0; }
+.nav-auth .btn { min-height: 40px; padding-inline: 18px; }
 
 .nav-user {
   gap: 8px;
