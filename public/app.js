@@ -1981,8 +1981,6 @@
     // Auth page triggers
     $('btnNavSignIn').addEventListener('click', () => focusAuthCard('login'));
     $('btnNavRegister').addEventListener('click', () => focusAuthCard('register'));
-    $('btnTeaserSignIn').addEventListener('click', () => focusAuthCard('login'));
-    $('btnTeaserRegister').addEventListener('click', () => focusAuthCard('register'));
     $('switchLogin').addEventListener('click', () => setAuthMode('login'));
     $('switchRegister').addEventListener('click', () => setAuthMode('register'));
 
