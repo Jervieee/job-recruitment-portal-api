@@ -61,11 +61,24 @@
           <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
           <span>Company Profile</span>
         </button>
+        <!-- Dedicated Admin Top-Level Pages -->
         <button class="nav-tab hidden" data-view="admin" id="tabAdmin">
           <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span>Admin Panel</span>
         </button>
-        <!-- Public / Non-Employer tabs -->
+        <button class="nav-tab hidden" data-view="admin-companies" id="tabAdminCompanies">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+          <span>Companies Verification</span>
+        </button>
+        <button class="nav-tab hidden" data-view="admin-users" id="tabAdminUsers">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>User Management</span>
+        </button>
+        <button class="nav-tab hidden" data-view="admin-jobs" id="tabAdminJobs">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Job Moderation</span>
+        </button>
+        <!-- Public / Seeker-Only tabs -->
         <button class="nav-tab" data-view="companies" id="tabCompanies">
           <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
           <span>Companies</span>
@@ -650,8 +663,11 @@
             </div>
 
             <div class="card form-card">
-              <h3>Profile Highlights Preview</h3>
-              <p class="muted">How recruiters see your skills &amp; readiness in Candidate Discovery:</p>
+              <div class="form-head-inline">
+                <h3>Profile Highlights Preview</h3>
+                <button type="button" class="btn btn-outline btn-xs" id="btnOpenSeekerPersonalProfile">Edit Photo &amp; Nickname</button>
+              </div>
+              <p class="muted">How recruiters see your circular profile photo, skills &amp; readiness in Candidate Discovery:</p>
               <div id="profileSkillsPreview" class="skills-wrap"></div>
             </div>
           </div>
@@ -851,13 +867,17 @@
       </form>
     </section>
 
-    <!-- VIEW 7: ADMIN PANEL -->
+    <!-- VIEW 7A: ADMIN PANEL (OVERVIEW ANALYTICS, PIPELINE FUNNEL & TOP SKILLS) -->
     <section id="view-admin" class="view-section">
       <div class="section-header-banner">
         <div>
           <span class="hero-kicker">Platform Administration</span>
           <h2>Admin Overview &amp; Governance Console</h2>
-          <p>Real-time MongoDB analytics, company verification, in-demand skills, and role-based user moderation.</p>
+          <p>Real-time MongoDB aggregation analytics, recruitment pipeline funnel, and top in-demand skills.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-glass btn-sm" data-goto-view="admin-companies">Companies Verification</button>
+          <button type="button" class="btn btn-pink btn-sm" data-goto-view="admin-users">User Management</button>
         </div>
       </div>
 
@@ -865,25 +885,68 @@
 
       <div class="two-col admin-tables">
         <div class="card">
-          <h3>Companies (Verification Queue)</h3>
-          <div id="adminCompaniesList" class="stack-list compact"></div>
+          <div class="form-head-inline">
+            <h3>Application Pipeline Breakdown</h3>
+            <span class="pill">Live ATS Stats</span>
+          </div>
+          <div id="adminPipelineStats" class="skills-bars"></div>
         </div>
         <div class="card">
           <h3>Top In-Demand Skills</h3>
           <div id="adminTopSkills" class="skills-bars"></div>
         </div>
       </div>
+    </section>
 
-      <div class="card mt-16">
+    <!-- VIEW 7B: ADMIN — COMPANIES VERIFICATION -->
+    <section id="view-admin-companies" class="view-section">
+      <div class="section-header-banner">
+        <div>
+          <span class="hero-kicker">Employer Governance</span>
+          <h2>Companies Verification</h2>
+          <p>Inspect complete company profiles, check verified employers, and approve or revoke verification status.</p>
+        </div>
+      </div>
+
+      <div class="card talent-filter-bar">
+        <div class="admin-toolbar-filters" style="width:100%; justify-content:space-between;">
+          <input type="text" id="adminCompanySearch" placeholder="Search company name, industry, or city..." style="flex:1; min-width:220px;" />
+          <select id="adminCompanyVerifyFilter">
+            <option value="">All Companies</option>
+            <option value="verified">Verified Only</option>
+            <option value="pending">Pending Verification</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="adminCompaniesList" class="companies-grid mt-16"></div>
+    </section>
+
+    <!-- VIEW 7C: ADMIN — USER MANAGEMENT -->
+    <section id="view-admin-users" class="view-section">
+      <div class="section-header-banner">
+        <div>
+          <span class="hero-kicker">Account Governance</span>
+          <h2>User Management Directory</h2>
+          <p>Search accounts across Job Seekers, Employers, and Admins, inspect profile cards, and moderate access.</p>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="admin-table-toolbar">
-          <h3>User Management Directory</h3>
+          <h3>Registered Platform Accounts</h3>
           <div class="admin-toolbar-filters">
-            <input type="text" id="adminUserSearch" placeholder="Search name or email..." />
+            <input type="text" id="adminUserSearch" placeholder="Search name, nickname, or email..." />
             <select id="adminUserRoleFilter">
               <option value="">All Roles</option>
               <option value="job_seeker">Job Seeker</option>
               <option value="employer">Employer</option>
               <option value="admin">Admin</option>
+            </select>
+            <select id="adminUserStatusFilter">
+              <option value="">All Status</option>
+              <option value="active">Active Only</option>
+              <option value="inactive">Inactive Only</option>
             </select>
           </div>
         </div>
@@ -891,7 +954,7 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>Name</th>
+                <th>User Profile</th>
                 <th>Email</th>
                 <th>Role</th>
                 <th>Status</th>
@@ -902,6 +965,31 @@
           </table>
         </div>
       </div>
+    </section>
+
+    <!-- VIEW 7D: ADMIN — JOB MODERATION (SUGGESTED GOVERNANCE PAGE) -->
+    <section id="view-admin-jobs" class="view-section">
+      <div class="section-header-banner">
+        <div>
+          <span class="hero-kicker">Content Moderation</span>
+          <h2>Job Postings Moderation</h2>
+          <p>Audit all published, closed, and draft openings across companies and enforce platform listing quality.</p>
+        </div>
+      </div>
+
+      <div class="card talent-filter-bar">
+        <div class="admin-toolbar-filters" style="width:100%; justify-content:space-between;">
+          <input type="text" id="adminJobSearch" placeholder="Search job title, location, or company..." style="flex:1; min-width:220px;" />
+          <select id="adminJobStatusFilter">
+            <option value="all">All Statuses</option>
+            <option value="open">Open Only</option>
+            <option value="closed">Closed Only</option>
+            <option value="draft">Draft Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="adminJobsList" class="stack-list mt-16"></div>
     </section>
   </main>
 
@@ -1081,6 +1169,34 @@
         <button class="icon-btn" data-close-modal="portfolioViewerModal" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body" id="portfolioModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN COMPANY DETAILS & VERIFICATION -->
+  <div class="modal-backdrop hidden" id="adminCompanyModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="adminCompModalTitle">Company Details</h3>
+          <p class="muted" id="adminCompModalSub"></p>
+        </div>
+        <button class="icon-btn" data-close-modal="adminCompanyModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="adminCompModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN USER ACCOUNT & PROFILE DETAILS -->
+  <div class="modal-backdrop hidden" id="adminUserModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="adminUserModalTitle">User Account Details</h3>
+          <p class="muted" id="adminUserModalSub"></p>
+        </div>
+        <button class="icon-btn" data-close-modal="adminUserModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="adminUserModalBody"></div>
     </div>
   </div>
 

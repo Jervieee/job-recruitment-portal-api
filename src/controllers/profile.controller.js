@@ -107,7 +107,7 @@ const getProfileByUserId = asyncHandler(async (req, res, next) => {
 
   const profile = await JobSeekerProfile.findOne({ user: userId }).populate(
     'user',
-    'name email role createdAt'
+    'name nickname email role avatarUrl jobTitle createdAt'
   );
 
   if (!profile) {
@@ -155,7 +155,7 @@ const searchCandidates = asyncHandler(async (req, res) => {
 
   const [profiles, total] = await Promise.all([
     JobSeekerProfile.find(filter)
-      .populate('user', 'name email isActive')
+      .populate('user', 'name nickname email isActive avatarUrl jobTitle')
       .sort({ updatedAt: -1 })
       .skip(skip)
       .limit(limit),

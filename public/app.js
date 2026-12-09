@@ -216,6 +216,7 @@
     if (viewName === 'emp-talent') loadTalentCandidates();
     if (viewName === 'emp-company') loadMyCompanyForm();
     if (viewName === 'admin') loadAdminDashboard();
+    if (viewName === 'admin-companies' || viewName === 'admin-users') loadAdminDashboard();
   };
 
   const updateAuthUI = () => {
@@ -238,11 +239,14 @@
     $('tabEmpCompany').classList.toggle('hidden', !isEmployer);
 
     $('tabAdmin').classList.toggle('hidden', !isAdmin);
+    $('tabAdminCompanies').classList.toggle('hidden', !isAdmin);
+    $('tabAdminUsers').classList.toggle('hidden', !isAdmin);
+    $('tabAdminJobs').classList.toggle('hidden', !isAdmin);
 
     // Hide public marketing tabs for Employers so their 4 dedicated pages own the navbar cleanly
-    $('tabCompanies').classList.toggle('hidden', isEmployer);
-    $('tabAbout').classList.toggle('hidden', isEmployer);
-    $('tabContact').classList.toggle('hidden', isEmployer);
+    $('tabCompanies').classList.toggle('hidden', isEmployer || isAdmin);
+    $('tabAbout').classList.toggle('hidden', isEmployer || isAdmin);
+    $('tabContact').classList.toggle('hidden', isEmployer || isAdmin);
 
     if (loggedIn) {
       const displayName = state.user.nickname?.trim() || state.user.name;
@@ -1130,7 +1134,7 @@
       <div class="profile-highlight-body">
         <div class="profile-top-row">
           <div class="profile-identity">
-            <div class="profile-avatar-lg">${esc(getInitials(state.user.name))}</div>
+            <div class="profile-avatar-lg">${state.user.avatarUrl ? `<img src="${esc(state.user.avatarUrl)}" alt="${esc(state.user.name)}" class="user-avatar-img" />` : esc(getInitials(state.user.name))}</div>
             <div>
               <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                 <h2 style="margin:0; font-size:1.3rem; color:var(--sea-midnight);">${esc(state.user.name)}</h2>
@@ -1730,7 +1734,7 @@
   // ---------- ADMIN PANEL ----------
   const renderAdminUsersTable = () => {
     const query = ($('adminUserSearch')?.value || '').trim().toLowerCase();
-    const roleFilter = $('adminUserRoleFilter')?.value || '';
+      const roleFilter = $('adminUserRoleFilter')?.value || '';
 
     const filtered = state.adminUsersCache.filter((u) => {
       if (roleFilter && u.role !== roleFilter) return false;
@@ -1831,9 +1835,12 @@
               <strong>${esc(c.name)}</strong>
               <div class="muted">${esc(c.industry)} • ${esc(c.location)}</div>
             </div>
-            <button class="btn ${c.isVerified ? 'btn-ghost' : 'btn-success'} btn-sm" data-verify-company="${c._id}" data-next-verify="${!c.isVerified}">
+            <div class="row-actions">
+              <button class="btn btn-ghost btn-sm" data-view-company="${c._id}">View</button>
+              <button class="btn ${c.isVerified ? 'btn-ghost' : 'btn-success'} btn-sm" data-verify-company="${c._id}" data-next-verify="${!c.isVerified}">
               ${c.isVerified ? 'Unverify' : 'Verify Company'}
-            </button>
+              </button>
+            </div>
           </div>
         `
         )
@@ -2412,6 +2419,32 @@
           });
           showToast(`Company ${isVerified ? 'verified' : 'unverified'}.`, 'success');
           loadAdminDashboard();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+        return;
+      }
+
+      const viewCompanyBtn = e.target.closest('[data-view-company]');
+      if (viewCompanyBtn) {
+        try {
+          const res = await api(`/companies/${viewCompanyBtn.dataset.viewCompany}`);
+          const { company, openJobs = [] } = res.data;
+          $('adminCompModalTitle').textContent = company.name;
+          $('adminCompModalSub').textContent = `${company.industry} • ${company.location}`;
+          $('adminCompModalBody').innerHTML = `
+            <div class="detail-grid">
+              <div><strong>Verification</strong><p>${company.isVerified ? 'Verified' : 'Pending verification'}</p></div>
+              <div><strong>Company size</strong><p>${esc(company.size || 'Not provided')}</p></div>
+              <div><strong>Founded</strong><p>${esc(company.foundedYear || 'Not provided')}</p></div>
+              <div><strong>Website</strong><p>${company.website ? `<a href="${esc(company.website)}" target="_blank" rel="noopener">${esc(company.website)}</a>` : 'Not provided'}</p></div>
+              <div><strong>Contact</strong><p>${esc(company.contactEmail || 'Not provided')}</p></div>
+            </div>
+            <h4>Description</h4><p>${esc(company.description || 'No description provided.')}</p>
+            <h4>Open jobs (${openJobs.length})</h4>
+            ${openJobs.length ? `<ul>${openJobs.map((job) => `<li>${esc(job.title)} — ${esc(job.location)}</li>`).join('')}</ul>` : '<p class="muted">No open jobs.</p>'}
+          `;
+          openModal('adminCompanyModal');
         } catch (err) {
           showToast(err.message, 'error');
         }

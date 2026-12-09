@@ -99,7 +99,7 @@ const listCompanies = asyncHandler(async (req, res) => {
 
   const [companies, total] = await Promise.all([
     CompanyProfile.find(filter)
-      .populate('employer', 'name email')
+      .populate('employer', 'name nickname email avatarUrl jobTitle')
       .sort({ isVerified: -1, createdAt: -1 })
       .skip(skip)
       .limit(limit),
@@ -117,7 +117,7 @@ const listCompanies = asyncHandler(async (req, res) => {
 const getCompanyById = asyncHandler(async (req, res, next) => {
   const company = await CompanyProfile.findById(req.params.id).populate(
     'employer',
-    'name email'
+    'name nickname email avatarUrl jobTitle'
   );
   if (!company) {
     return next(new AppError('Company profile not found.', 404));
