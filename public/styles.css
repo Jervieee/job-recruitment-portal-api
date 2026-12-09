@@ -3212,35 +3212,16 @@ main.container.main-content:has(#view-auth.active) {
   align-items: center;
 }
 
-.login-mascot-hero {
-  position: absolute;
-  z-index: 1;
-  width: clamp(250px, 36vw, 420px);
-  max-height: 64%;
-  object-fit: contain;
-  left: 50%;
-  top: clamp(74px, 11vh, 100px);
-  transform: translateX(-50%);
-  filter: drop-shadow(0 12px 18px rgba(15, 51, 76, 0.3));
-  animation: loginMascotWave 2.8s ease-in-out infinite;
-  transform-origin: 50% 92%;
-}
-
 .login-compass-logo {
   position: absolute;
   z-index: 3;
-  top: 14px;
+  top: 7%;
   left: 50%;
-  width: clamp(58px, 6vw, 78px);
+  width: clamp(190px, 22vw, 270px);
   height: auto;
   object-fit: contain;
   transform: translateX(-50%);
-  filter: drop-shadow(0 4px 8px rgba(15, 51, 76, 0.35));
-}
-
-@keyframes loginMascotWave {
-  0%, 100% { rotate: -1deg; }
-  50% { rotate: 1deg; }
+  filter: drop-shadow(0 12px 22px rgba(15, 51, 76, 0.34));
 }
 
 .login-wood-sign {
@@ -3385,21 +3366,16 @@ main.container.main-content:has(#view-auth.active) {
   }
   #view-auth .landing-hero { min-height: 520px; }
   #view-auth .auth-panel-card { min-height: auto; }
-  .login-mascot-hero { width: clamp(220px, 42vw, 330px); top: 68px; }
-  .login-compass-logo { width: 62px; top: 10px; }
+  .login-compass-logo { width: clamp(170px, 32vw, 230px); top: 7%; }
 }
 
 @media (max-width: 560px) {
   #view-auth .landing-grid { margin-top: 12px; padding-inline: 0; }
   #view-auth .landing-hero { min-height: 420px; padding: 14px; }
-  .login-mascot-hero { width: min(78vw, 285px); top: 56px; }
-  .login-compass-logo { width: 54px; top: 8px; }
+  .login-compass-logo { width: min(58vw, 190px); top: 6%; }
   .login-wood-sign { padding: 15px 15px 12px; border-width: 4px; }
   .login-wood-sign h1 { font-size: 1.55rem; }
   .login-hero-benefits > div { gap: 4px; font-size: .68rem; }
   #view-auth .auth-panel-card { padding: 22px 18px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .login-mascot-hero { animation: none; }
-}
