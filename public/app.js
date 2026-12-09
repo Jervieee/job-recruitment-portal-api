@@ -137,7 +137,7 @@
     welcomeMascotTimeout = setTimeout(() => {
       mascot.classList.remove('visible');
       mascot.setAttribute('aria-hidden', 'true');
-    }, 3800);
+    }, 5200);
   };
 
   // Fetch helper
