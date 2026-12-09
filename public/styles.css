@@ -548,28 +548,29 @@ body {
 }
 
 .landing-brand-row .hero-emblem {
-  width: clamp(150px, 16vw, 210px);
-  height: clamp(150px, 16vw, 210px);
+  width: clamp(220px, 25vw, 300px);
+  height: auto;
+  aspect-ratio: auto;
   padding: 0;
   object-fit: contain;
   border: 0;
   border-radius: 0;
-  clip-path: circle(49% at 50% 50%);
+  clip-path: none;
   display: block;
   align-self: center;
   margin: 0 auto;
   background: transparent;
-  filter: drop-shadow(0 12px 20px rgba(244, 114, 182, 0.38));
+  filter: drop-shadow(0 10px 16px rgba(244, 114, 182, 0.32));
   animation: compassSpin 12s linear infinite;
   transform-origin: center;
 }
 
 .landing-brand-row h1 {
-  width: min(100%, 440px);
+  width: min(100%, 480px);
   margin-inline: auto;
-  font-size: clamp(1.55rem, 2.35vw, 2.15rem);
-  line-height: 1.18;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
   text-wrap: balance;
   overflow-wrap: normal;
 }
@@ -1926,12 +1927,12 @@ textarea:focus {
   .landing-hero { min-height: 300px; padding: 24px 18px; }
   .landing-brand-row { gap: 0; }
   .landing-brand-row .hero-emblem {
-    width: 136px;
-    height: 136px;
+    width: min(58vw, 220px);
+    height: auto;
     border-radius: 0;
     padding: 0;
   }
-  .landing-brand-row h1 { width: min(100%, 340px); font-size: clamp(1.35rem, 5vw, 1.75rem); }
+  .landing-brand-row h1 { width: min(100%, 360px); font-size: clamp(1.2rem, 4.6vw, 1.6rem); }
   .form-row,
   .form-row.three-col {
     grid-template-columns: 1fr;
