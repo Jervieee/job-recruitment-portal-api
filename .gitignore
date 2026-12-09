@@ -1,6 +1,7 @@
 node_modules/
 .env
 coverage/
+data/local-mongodb/
 uploads/resumes/*
 !uploads/resumes/.gitkeep
 uploads/avatars/*
