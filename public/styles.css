@@ -473,8 +473,8 @@ body {
     url('/images/hero-grandline.jpg') center/cover no-repeat;
   color: #fff;
   border-radius: 28px;
-  min-height: 500px;
-  padding: 48px;
+  min-height: 560px;
+  padding: 52px 42px;
   box-shadow: var(--shadow-lg);
   position: relative;
   overflow: hidden;
@@ -487,6 +487,7 @@ body {
 .hero-content-layer {
   position: relative;
   z-index: 2;
+  width: 100%;
 }
 
 .hero-wave {
@@ -517,9 +518,12 @@ body {
 
 .landing-brand-row {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
+  justify-content: center;
+  gap: 28px;
   margin: 0;
+  text-align: center;
 }
 
 .hero-emblem {
@@ -543,10 +547,22 @@ body {
 }
 
 .landing-brand-row .hero-emblem {
-  width: 88px;
-  height: 88px;
-  border-radius: 24px;
+  width: clamp(150px, 18vw, 220px);
+  height: clamp(150px, 18vw, 220px);
+  padding: 12px;
+  object-fit: contain;
+  border-radius: 38px;
+  border-width: 3px;
+  background: rgba(7, 21, 45, 0.82);
+  box-shadow: 0 20px 56px rgba(236, 72, 153, 0.48), 0 0 0 10px rgba(255, 255, 255, 0.07);
   animation: emblemFloat 4s ease-in-out infinite;
+}
+
+.landing-brand-row h1 {
+  max-width: 640px;
+  font-size: clamp(2.2rem, 4.2vw, 3.65rem);
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
 .landing-brand-row h1 {
@@ -1867,7 +1883,7 @@ textarea:focus {
     max-width: 680px;
     margin-top: 20px;
   }
-  .landing-hero { min-height: 300px; padding: 36px; }
+  .landing-hero { min-height: 420px; padding: 38px 28px; }
   .locked-preview-blur {
     grid-template-columns: 1fr;
   }
@@ -1882,6 +1898,15 @@ textarea:focus {
 }
 
 @media (max-width: 680px) {
+  .landing-hero { min-height: 360px; padding: 32px 20px; }
+  .landing-brand-row { gap: 22px; }
+  .landing-brand-row .hero-emblem {
+    width: 132px;
+    height: 132px;
+    border-radius: 30px;
+    padding: 9px;
+  }
+  .landing-brand-row h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
   .form-row,
   .form-row.three-col {
     grid-template-columns: 1fr;
