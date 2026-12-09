@@ -550,16 +550,17 @@ body {
 .landing-brand-row .hero-emblem {
   width: clamp(150px, 16vw, 210px);
   height: clamp(150px, 16vw, 210px);
-  padding: 12px;
+  padding: 0;
   object-fit: contain;
-  border-radius: 36px;
-  border-width: 3px;
+  border: 0;
+  border-radius: 0;
+  clip-path: circle(49% at 50% 50%);
   display: block;
   align-self: center;
   margin: 0 auto;
-  background: rgba(7, 21, 45, 0.82);
-  box-shadow: 0 16px 44px rgba(236, 72, 153, 0.42), 0 0 0 8px rgba(255, 255, 255, 0.07);
-  animation: compassSpin 12s linear infinite, emblemGlow 3.5s ease-in-out infinite;
+  background: transparent;
+  filter: drop-shadow(0 12px 20px rgba(244, 114, 182, 0.38));
+  animation: compassSpin 12s linear infinite;
   transform-origin: center;
 }
 
@@ -1927,8 +1928,8 @@ textarea:focus {
   .landing-brand-row .hero-emblem {
     width: 136px;
     height: 136px;
-    border-radius: 30px;
-    padding: 9px;
+    border-radius: 0;
+    padding: 0;
   }
   .landing-brand-row h1 { width: min(100%, 340px); font-size: clamp(1.35rem, 5vw, 1.75rem); }
   .form-row,
