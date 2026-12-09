@@ -3168,11 +3168,23 @@ main.container.main-content:has(#view-auth.active) {
   max-height: 64%;
   object-fit: contain;
   left: 50%;
-  top: 2%;
+  top: clamp(74px, 11vh, 100px);
   transform: translateX(-50%);
   filter: drop-shadow(0 12px 18px rgba(15, 51, 76, 0.3));
   animation: loginMascotWave 2.8s ease-in-out infinite;
   transform-origin: 50% 92%;
+}
+
+.login-compass-logo {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 50%;
+  width: clamp(58px, 6vw, 78px);
+  height: auto;
+  object-fit: contain;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 4px 8px rgba(15, 51, 76, 0.35));
 }
 
 @keyframes loginMascotWave {
@@ -3322,13 +3334,15 @@ main.container.main-content:has(#view-auth.active) {
   }
   #view-auth .landing-hero { min-height: 520px; }
   #view-auth .auth-panel-card { min-height: auto; }
-  .login-mascot-hero { width: clamp(220px, 42vw, 330px); }
+  .login-mascot-hero { width: clamp(220px, 42vw, 330px); top: 68px; }
+  .login-compass-logo { width: 62px; top: 10px; }
 }
 
 @media (max-width: 560px) {
   #view-auth .landing-grid { margin-top: 12px; padding-inline: 0; }
   #view-auth .landing-hero { min-height: 420px; padding: 14px; }
-  .login-mascot-hero { width: min(78vw, 285px); top: 0; }
+  .login-mascot-hero { width: min(78vw, 285px); top: 56px; }
+  .login-compass-logo { width: 54px; top: 8px; }
   .login-wood-sign { padding: 15px 15px 12px; border-width: 4px; }
   .login-wood-sign h1 { font-size: 1.55rem; }
   .login-hero-benefits > div { gap: 4px; font-size: .68rem; }
