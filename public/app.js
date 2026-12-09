@@ -125,6 +125,21 @@
     setTimeout(() => toast.remove(), 3500);
   };
 
+  let welcomeMascotTimeout;
+  const showWelcomeMascot = () => {
+    const mascot = $('welcomeMascot');
+    if (!mascot || !state.user) return;
+    const name = state.user.nickname?.trim() || state.user.name?.trim().split(/\s+/)[0] || 'Hunter';
+    $('welcomeMascotName').textContent = name;
+    mascot.setAttribute('aria-hidden', 'false');
+    mascot.classList.add('visible');
+    clearTimeout(welcomeMascotTimeout);
+    welcomeMascotTimeout = setTimeout(() => {
+      mascot.classList.remove('visible');
+      mascot.setAttribute('aria-hidden', 'true');
+    }, 3800);
+  };
+
   // Fetch helper
   const api = async (path, options = {}) => {
     const headers = options.headers ? { ...options.headers } : {};
@@ -1893,6 +1908,7 @@
     localStorage.setItem('jp_token', token);
     await loadCurrentUser();
     showToast(msg, 'success');
+    showWelcomeMascot();
 
     if (state.user?.role === 'employer') switchView('emp-jobs');
     else if (state.user?.role === 'admin') switchView('admin');
