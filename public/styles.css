@@ -1965,12 +1965,12 @@ textarea:focus {
 }
 
 .nav-tabs {
-  gap: 6px;
+  gap: 8px;
   flex-wrap: nowrap;
-  margin: 0 auto 0 clamp(18px, 4vw, 64px);
-  padding: 4px;
-  background: rgba(255, 255, 255, 0.045);
-  border-color: rgba(255, 255, 255, 0.08);
+  margin: 0 0 0 clamp(18px, 3vw, 42px);
+  padding: 0;
+  background: transparent;
+  border: 0;
 }
 
 .brand-tag {
@@ -1981,8 +1981,8 @@ textarea:focus {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 8px 13px;
-  font-size: 0.82rem;
+  padding: 9px 13px;
+  font-size: 0.86rem;
   white-space: nowrap;
 }
 
