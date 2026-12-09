@@ -217,6 +217,7 @@
     if (viewName === 'emp-company') loadMyCompanyForm();
     if (viewName === 'admin') loadAdminDashboard();
     if (viewName === 'admin-companies' || viewName === 'admin-users') loadAdminDashboard();
+    if (viewName === 'admin-jobs') loadAdminJobs();
   };
 
   const updateAuthUI = () => {
@@ -230,7 +231,7 @@
     $('navAlertsBtn').classList.toggle('hidden', !isSeeker);
 
     $('tabAuth').classList.toggle('hidden', loggedIn);
-    $('tabJobs').classList.toggle('hidden', !loggedIn || isEmployer);
+    $('tabJobs').classList.toggle('hidden', !loggedIn || isEmployer || isAdmin);
     $('tabSeeker').classList.toggle('hidden', !isSeeker);
 
     $('tabEmpJobs').classList.toggle('hidden', !isEmployer);
@@ -1852,6 +1853,39 @@
     }
   };
 
+  const loadAdminJobs = async () => {
+    const list = $('adminJobsList');
+    if (!list) return;
+    list.innerHTML = '<div class="empty-state">Loading job postings…</div>';
+    try {
+      const status = $('adminJobStatusFilter')?.value || 'all';
+      const keyword = $('adminJobSearch')?.value.trim() || '';
+      const params = new URLSearchParams({ limit: '50', status, sort: 'newest' });
+      if (keyword) params.set('keyword', keyword);
+      const res = await api(`/jobs?${params.toString()}`);
+      const jobs = res.data.jobs || [];
+      if (!jobs.length) {
+        list.innerHTML = '<div class="empty-state">No job postings match these filters.</div>';
+        return;
+      }
+      list.innerHTML = jobs.map((job) => `
+        <div class="list-item admin-job-item">
+          <div>
+            <strong>${esc(job.title)}</strong>
+            <div class="muted">${esc(job.company?.name || 'Company')} • ${esc(job.location || 'Location not specified')}</div>
+            <div class="muted">${esc(job.type || '')} • ${esc(job.workMode || '')} • ${formatRelativeDays(job.createdAt)}</div>
+          </div>
+          <div class="row-actions">
+            <span class="pill">${esc(job.status)}</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-job="${job._id}">View</button>
+          </div>
+        </div>
+      `).join('');
+    } catch (err) {
+      list.innerHTML = `<div class="empty-state">${esc(err.message)}</div>`;
+    }
+  };
+
   // ---------- AUTH HANDLER ----------
   const handleAuthSuccess = async (token, msg) => {
     state.token = token;
@@ -2007,6 +2041,8 @@
     // Admin Users Search & Role Filter
     $('adminUserSearch').addEventListener('input', renderAdminUsersTable);
     $('adminUserRoleFilter').addEventListener('change', renderAdminUsersTable);
+    $('adminJobSearch').addEventListener('input', loadAdminJobs);
+    $('adminJobStatusFilter').addEventListener('change', loadAdminJobs);
 
     $('btnLogout').addEventListener('click', () => {
       state.token = '';
