@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="title">
+  <title id="title">Dark pirate captain hat with skull and crossbones</title>
+  <defs>
+    <linearGradient id="hat" x2="0" y2="1"><stop stop-color="#56372f"/><stop offset="1" stop-color="#211c21"/></linearGradient>
+    <linearGradient id="band" x2="0" y2="1"><stop stop-color="#fa3944"/><stop offset="1" stop-color="#b9142d"/></linearGradient>
+  </defs>
+  <path d="M27 87Q31 43 68 28Q93 15 120 15Q150 15 176 31Q210 51 215 88Q190 105 162 102Q120 98 78 104Q49 107 27 87Z" fill="url(#hat)" stroke="#261c1a" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M28 84Q57 95 87 91Q121 85 154 91Q187 97 214 83L204 111Q166 124 120 118Q72 113 37 109Z" fill="url(#band)" stroke="#7c2027" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M42 106Q34 123 30 143Q48 138 61 119Z" fill="#d62539" stroke="#7c2027" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M92 54l56 29m-3-30L91 84" fill="none" stroke="#fff4d9" stroke-width="9" stroke-linecap="round"/>
+  <path d="M109 54q11-8 22 0l-2 17q-9 8-18 0Z" fill="#fff4d9"/>
+  <circle cx="112" cy="61" r="2.5" fill="#30252a"/><circle cx="128" cy="61" r="2.5" fill="#30252a"/>
+  <path d="M116 69l4 4 4-4m-11 11q7 5 14 0" fill="none" stroke="#30252a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M61 51Q77 28 99 25m51 1q21 9 31 27" fill="none" stroke="#876054" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+</svg>

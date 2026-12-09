@@ -2131,6 +2131,16 @@
     });
 
     // Register form
+    document.querySelectorAll('input[name="accountRole"]').forEach((input) => {
+      input.addEventListener('change', () => {
+        $('regRole').value = input.value;
+        document.querySelectorAll('.role-choice-card').forEach((card) => {
+          const selected = card.contains(input) && input.checked;
+          card.classList.toggle('selected', selected);
+        });
+      });
+    });
+
     $('registerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       try {

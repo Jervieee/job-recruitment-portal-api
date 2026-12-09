@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JobHunters PH — Smart Career &amp; Talent Recruitment Portal</title>
   <link rel="icon" type="image/jpeg" href="/images/jobhunters-logo.jpg" />
-  <link rel="stylesheet" href="/styles.css?v=logo-only-4" />
+  <link rel="stylesheet" href="/styles.css?v=role-picker-1" />
 </head>
 <body>
   <!-- Subtle Ambient Sakura Petals Layer (JobHunters PH Signature Branding) -->
@@ -207,11 +207,24 @@
               </div>
             </div>
             <div class="form-group">
-              <label for="regRole">Choose Your Role</label>
-              <select id="regRole">
-                <option value="job_seeker">Job Seeker (Find Jobs &amp; Alerts)</option>
-                <option value="employer">Employer (Post Jobs &amp; Hire Talent)</option>
-              </select>
+              <span class="role-picker-label" id="regRoleLabel">Choose Your Role</span>
+              <div class="role-picker" role="radiogroup" aria-labelledby="regRoleLabel">
+                <label class="role-choice-card selected" for="roleJobSeeker">
+                  <input type="radio" id="roleJobSeeker" name="accountRole" value="job_seeker" checked />
+                  <span class="role-choice-art"><img src="/images/roles/pirate-hat.svg?v=role-icons-1" alt="" /></span>
+                  <span class="role-choice-title">Job Seeker</span>
+                  <span class="role-choice-copy">Find jobs &amp; alerts</span>
+                  <span class="role-choice-tag">Join the crew</span>
+                </label>
+                <label class="role-choice-card" for="roleEmployer">
+                  <input type="radio" id="roleEmployer" name="accountRole" value="employer" />
+                  <span class="role-choice-art"><img src="/images/roles/straw-hat.svg?v=role-icons-1" alt="" /></span>
+                  <span class="role-choice-title">Employer / Captain</span>
+                  <span class="role-choice-copy">Post jobs &amp; hire talent</span>
+                  <span class="role-choice-tag">Build your crew</span>
+                </label>
+              </div>
+              <input type="hidden" id="regRole" value="job_seeker" />
             </div>
             <button type="submit" class="btn btn-pink btn-block btn-lg">Create Free Account</button>
           </form>
@@ -1120,6 +1133,6 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=welcome-3"></script>
+  <script src="/app.js?v=role-picker-1"></script>
 </body>
 </html>

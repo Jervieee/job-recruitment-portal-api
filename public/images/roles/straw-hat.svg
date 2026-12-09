@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="title">
+  <title id="title">Golden straw captain hat</title>
+  <defs>
+    <linearGradient id="brim" x2="0" y2="1"><stop stop-color="#ffd76c"/><stop offset="1" stop-color="#d88a27"/></linearGradient>
+    <linearGradient id="crown" x2=".25" y2="1"><stop stop-color="#ffe99a"/><stop offset="1" stop-color="#d99a39"/></linearGradient>
+  </defs>
+  <path d="M14 112Q49 93 78 91Q84 34 119 28Q161 22 169 91Q201 93 226 111Q232 118 218 123Q178 138 120 137Q58 138 19 124Q5 120 14 112Z" fill="url(#brim)" stroke="#8b541e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M78 94Q81 38 119 30Q158 27 169 94Q143 104 120 103Q96 102 78 94Z" fill="url(#crown)" stroke="#8b541e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M78 88Q120 100 169 88L171 105Q123 119 77 104Z" fill="#d82945" stroke="#8b2630" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M25 113Q72 123 119 123Q172 123 215 112" fill="none" stroke="#ffdf85" stroke-width="4" opacity=".8"/>
+  <g fill="none" stroke="#b8792e" stroke-width="2" opacity=".75"><path d="M92 47l-7 31m18-39-5 38m19-43v40m15-37 5 37m12-28 7 26M48 107l20 8m105-7 20 7"/><path d="M103 36l-4 10m30-10 5 11M32 111l12 2m151 0 12-2"/></g>
+  <path d="M92 47q5-12 14-15m21 2q11 4 16 12" fill="none" stroke="#fff2bc" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+</svg>

@@ -3358,6 +3358,68 @@ main.container.main-content:has(#view-auth.active) {
   border-radius: 12px;
 }
 
+/* Visual role selection on the parchment registration panel. */
+.role-picker-label {
+  display: block;
+  margin-bottom: 9px;
+  color: #594638;
+  font-weight: 800;
+}
+.role-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.role-choice-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 188px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 13px 10px 12px;
+  overflow: hidden;
+  border: 2px solid #dfc49b;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255,255,255,.96), rgba(255,243,219,.96));
+  color: #49372d;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.role-choice-card:hover { transform: translateY(-3px); border-color: #e66b8a; box-shadow: 0 9px 20px rgba(104,65,61,.14); }
+.role-choice-card:focus-within { outline: 3px solid rgba(45,132,196,.38); outline-offset: 2px; }
+.role-choice-card.selected {
+  border-color: #df4e79;
+  background: linear-gradient(160deg, #fff, #ffedf0);
+  box-shadow: 0 0 0 3px rgba(223,78,121,.13), 0 8px 18px rgba(104,65,61,.12);
+}
+.role-choice-card input[type="radio"] {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #df4e79;
+}
+.role-choice-art { display: grid; width: 112px; height: 82px; place-items: center; }
+.role-choice-art img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 3px rgba(67,48,42,.18)); transition: transform .2s ease; }
+.role-choice-card:hover .role-choice-art img { transform: translateY(-3px) rotate(-3deg); }
+.role-choice-title { font-size: 1rem; font-weight: 850; line-height: 1.2; }
+.role-choice-copy { font-size: .82rem; color: #6d5a4d; }
+.role-choice-tag { margin-top: 3px; color: #b44966; font-size: .72rem; font-weight: 800; letter-spacing: .03em; }
+
+@media (max-width: 440px) {
+  .role-picker { gap: 8px; }
+  .role-choice-card { min-height: 168px; padding: 12px 7px; }
+  .role-choice-art { width: 94px; height: 68px; }
+  .role-choice-title { font-size: .9rem; }
+  .role-choice-copy { font-size: .75rem; }
+}
+
 @media (max-width: 960px) {
   #view-auth .landing-grid {
     grid-template-columns: minmax(0, 1fr);
