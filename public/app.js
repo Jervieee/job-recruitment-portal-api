@@ -230,7 +230,8 @@
     $('navUser').classList.toggle('hidden', !loggedIn);
     $('navAlertsBtn').classList.toggle('hidden', !isSeeker);
 
-    $('tabAuth').classList.toggle('hidden', loggedIn);
+    // Home is reachable through the brand; keep the header focused on useful destinations.
+    $('tabAuth').classList.add('hidden');
     $('tabJobs').classList.toggle('hidden', !loggedIn || isEmployer || isAdmin);
     $('tabSeeker').classList.toggle('hidden', !isSeeker);
 
@@ -245,7 +246,7 @@
     $('tabAdminJobs').classList.toggle('hidden', !isAdmin);
 
     // Hide public marketing tabs for Employers so their 4 dedicated pages own the navbar cleanly
-    $('tabCompanies').classList.toggle('hidden', isEmployer || isAdmin);
+    $('tabCompanies').classList.add('hidden');
     $('tabAbout').classList.toggle('hidden', isEmployer || isAdmin);
     $('tabContact').classList.toggle('hidden', isEmployer || isAdmin);
 

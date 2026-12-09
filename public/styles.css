@@ -1964,8 +1964,9 @@ textarea:focus {
 }
 
 .nav-tabs {
-  gap: 3px;
+  gap: 7px;
   flex-wrap: nowrap;
+  margin-inline: auto;
 }
 
 .brand-tag {
@@ -1976,9 +1977,15 @@ textarea:focus {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 9px;
-  font-size: 0.79rem;
+  padding: 8px 14px;
+  font-size: 0.84rem;
   white-space: nowrap;
+}
+
+#tabAbout,
+#tabContact {
+  min-width: 108px;
+  justify-content: center;
 }
 
 .nav-user {
